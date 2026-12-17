@@ -368,7 +368,31 @@
               </div>
 
               <div class="flex flex-col gap-4">
+                <!-- Quick Shortcuts Bar -->
+                <div id="shortcuts-bar" class="flex flex-wrap items-center gap-2"></div>
+
                 <a href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener noreferrer" class="glass-pill inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-white/95 hover:text-white w-fit" title="Buka jadwal hari ini di Google Calendar">
+                  <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2.5"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  Google Calendar
+                </a>
+              </div>
+            </section>
+
+            <!-- Schedule Today & Interactive Calendar Card (7 Cols) -->
+            <section class="lg:col-span-7 glass-panel p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="flex flex-col justify-between gap-4 min-w-0">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-semibold tracking-tight text-white">Schedule Today</h2>
+                    <button onclick="openAddTaskModal('today')" class="text-xs font-medium text-white hover:text-orange-100 bg-orange-500/35 hover:bg-orange-500/55 border border-orange-300/40 px-2.5 py-1 rounded-full transition">+ Tambah</button>
+                  </div>
+                  <div id="schedule-today-list" class="flex flex-col gap-2 max-h-[180px] overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+
+                <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="glass-pill inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-white/95 hover:text-white w-fit">
                   <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <rect x="3" y="4" width="18" height="18" rx="2.5"/>
                     <path d="M16 2v4M8 2v4M3 10h18"/>
@@ -918,6 +942,25 @@
       reg3: { label: 'Reg 3', badgeClass: 'bg-violet-500/30 text-violet-100' }
     };
 
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          weather: { ...DEFAULT_STATE.weather, ...(parsed.weather || {}) },
+          regionalLinksByRegion: {
+            ...DEFAULT_STATE.regionalLinksByRegion,
+            ...(parsed.regionalLinksByRegion || {})
+          }
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
     let state = loadState();
     let currentFilter = 'all';
     let calViewDate = new Date();
@@ -1203,6 +1246,7 @@
     /* Render Quick Shortcuts */
     function renderShortcuts() {
       const bar = document.getElementById('shortcuts-bar');
+      if (!bar) return;
       const addBtn = `
         <button onclick="openShortcutModal()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white hover:text-orange-200 text-lg font-light" title="Tambah shortcut">+</button>
       `;
@@ -1215,6 +1259,86 @@
         </div>
       `).join('');
       bar.innerHTML = addBtn + pills;
+    }
+
+    function deleteShortcut(id) {
+      state.shortcuts = state.shortcuts.filter(s => s.id !== id);
+      saveState();
+      renderShortcuts();
+    }
+
+    function switchView(view) {
+      const dash = document.getElementById('view-dashboard');
+      const tg = document.getElementById('view-telegram');
+      const navHome = document.getElementById('nav-home');
+      const navTg = document.getElementById('nav-telegram');
+
+      if (view === 'telegram') {
+        dash.classList.add('hidden');
+        tg.classList.remove('hidden');
+        navHome.classList.remove('active');
+        navTg.classList.add('active');
+        renderTelegramShortcuts();
+      } else {
+        tg.classList.add('hidden');
+        dash.classList.remove('hidden');
+        navTg.classList.remove('active');
+        navHome.classList.add('active');
+      }
+    }
+
+    function changeCalendarMonth(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('active', 'bg-orange-500', 'text-white');
+          btn.classList.remove('glass-pill', 'text-white/85');
+        } else {
+          btn.classList.remove('active', 'bg-orange-500', 'text-white');
+          btn.classList.add('glass-pill', 'text-white/85');
+        }
+      });
+      renderTasks();
+    }
+
+    function handleQuickAddTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-task-input');
+      const deadlineInput = document.getElementById('quick-task-deadline');
+      const catSelect = document.getElementById('quick-task-category');
+      const text = input.value.trim();
+      if (!text) return;
+      state.tasks.unshift({
+        id: 't' + Date.now(),
+        text,
+        category: catSelect.value || 'today',
+        deadline: deadlineInput.value || '',
+        done: false
+      });
+      input.value = '';
+      deadlineInput.value = '';
+      saveState();
+      renderTasks();
+      showToast('Jadwal ditambahkan');
+    }
+
+    function toggleTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      saveState();
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState();
+      renderTasks();
     }
 
     /* Render Regional App Links (Separate per Regional) */
@@ -1369,7 +1493,6 @@
       document.getElementById('calendar-grid').innerHTML = html;
       renderCalendarMode();
     }
-    }
 
     /* Telegram Hub Logic (Pure Client-Side Links) */
     function openTelegramPopup(url) {
@@ -1467,6 +1590,8 @@
       renderShortcuts();
       closeModal('modal-shortcut');
       showToast('Shortcut ditambahkan');
+    }
+
     function openAddTaskModal(category = 'today', isoDate = '') {
       const titleInput = document.getElementById('modal-task-title');
       const deadlineInput = document.getElementById('modal-task-deadline');
@@ -1572,7 +1697,7 @@
       renderShortcuts();
       renderRegionalIcons();
       renderTasks();
-      renderCalendar();
+      renderTelegramShortcuts();
     }
 
     // Initialize
