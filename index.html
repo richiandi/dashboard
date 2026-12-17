@@ -91,7 +91,7 @@
       background: linear-gradient(
         145deg,
         rgba(255, 255, 255, 0.14) 0%,
-        rgba(32, 30, 28, 0.34) 100%
+        rgba(32, 30, 28, 0.36) 100%
       );
       backdrop-filter: blur(var(--glass-blur)) saturate(145%);
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
@@ -105,7 +105,7 @@
     }
 
     .glass-panel:hover {
-      border-color: rgba(255, 255, 255, 0.36);
+      border-color: rgba(255, 255, 255, 0.38);
     }
 
     .glass-pill {
@@ -154,6 +154,23 @@
       color: #ffffff;
     }
 
+    /* Dark Frosted Glass Inputs for High Contrast & Readability */
+    .glass-input {
+      background: rgba(15, 23, 42, 0.55) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      color: #ffffff !important;
+      color-scheme: dark;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .glass-input::placeholder {
+      color: rgba(255, 255, 255, 0.62) !important;
+    }
+    .glass-input:focus {
+      outline: none;
+      background: rgba(15, 23, 42, 0.78) !important;
+      border-color: rgba(251, 146, 60, 0.85) !important;
+    }
+
     /* Custom Scrollbar */
     .custom-scroll::-webkit-scrollbar {
       width: 5px;
@@ -198,23 +215,6 @@
       transform: rotate(45deg) translate(-0.5px, -0.5px);
     }
 
-    /* Dark Frosted Glass Inputs for High Contrast */
-    .glass-input {
-      background: rgba(15, 23, 42, 0.55) !important;
-      border: 1px solid rgba(255, 255, 255, 0.22) !important;
-      color: #ffffff !important;
-      color-scheme: dark;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .glass-input::placeholder {
-      color: rgba(255, 255, 255, 0.6) !important;
-    }
-    .glass-input:focus {
-      outline: none;
-      background: rgba(15, 23, 42, 0.72) !important;
-      border-color: rgba(251, 146, 60, 0.85) !important;
-    }
-
     /* Range Slider Styling */
     input[type="range"].glass-slider {
       -webkit-appearance: none;
@@ -235,11 +235,6 @@
       border: 2px solid #ffffff;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Subtle pulse highlight for focused card */
-    .focus-ring-anim {
-      box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.8), 0 20px 50px rgba(0, 0, 0, 0.35) !important;
     }
   </style>
 </head>
@@ -265,32 +260,25 @@
       <!-- Navigation Icons -->
       <nav class="flex lg:flex-col items-center gap-2.5 sm:gap-4" aria-label="Navigasi Utama">
         <!-- Home / Dashboard -->
-        <button id="nav-home" class="sidebar-btn active w-11 h-11 rounded-2xl flex items-center justify-center text-white/85" title="Home Dashboard" onclick="switchNav('home')">
+        <button id="nav-home" class="sidebar-btn active w-11 h-11 rounded-2xl flex items-center justify-center text-white/85" title="Home Dashboard" onclick="switchView('dashboard')">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4.5v-5.5h3V21H18a1 1 0 001-1V9.5"/>
           </svg>
         </button>
 
-        <!-- Ganti Background (Gallery Icon) -->
+        <!-- Telegram Hub SPA View -->
+        <button id="nav-telegram" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80" title="Telegram Hub" onclick="switchView('telegram')">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </button>
+
+        <!-- Background / Gallery Switcher -->
         <button id="nav-bg" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80" title="Ganti Background (Foto / Video)" onclick="openSettingsModal('background')">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="16" rx="3"/>
             <circle cx="8.5" cy="9.5" r="1.5"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5L9 18"/>
-          </svg>
-        </button>
-
-        <!-- Quick Tasks / All Schedule List -->
-        <button id="nav-schedules" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80" title="Fokus ke All Schedule List" onclick="switchNav('schedules')">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
-          </svg>
-        </button>
-
-        <!-- Telegram SPA View -->
-        <button id="nav-telegram" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80" title="Telegram Hub" onclick="switchNav('telegram')">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
           </svg>
         </button>
       </nav>
@@ -311,17 +299,15 @@
 
       <!-- Top Header Bar -->
       <header class="glass-panel px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <!-- Left: Real-time Online Weather & Location -->
+        <!-- Left: Real-time Weather (Open-Meteo, configurable city/coords, no IP/GPS prompt) -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm">
-          <!-- Temperature -->
-          <div class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5" title="Suhu saat ini (Real-time Open-Meteo)">
+          <div class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5" title="Suhu saat ini (Open-Meteo)">
             <svg class="w-4 h-4 text-orange-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V5a2 2 0 10-4 0v9.76a4 4 0 104 0z"/>
             </svg>
             <span id="weather-temp" class="font-semibold">--°C</span>
           </div>
 
-          <!-- Humidity -->
           <div class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5" title="Kelembapan udara saat ini">
             <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3s-6 6.5-6 11a6 6 0 0012 0c0-4.5-6-11-6-11z"/>
@@ -329,26 +315,24 @@
             <span id="weather-humidity" class="font-semibold">--%</span>
           </div>
 
-          <!-- Location -->
-          <div class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5" title="Lokasi terdeteksi otomatis">
+          <button onclick="openSettingsModal('weather')" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:border-orange-300/60" title="Klik untuk ubah kota/koordinat cuaca">
             <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
               <circle cx="12" cy="11" r="2.2"/>
             </svg>
-            <span id="weather-location" class="font-medium max-w-[160px] truncate">Mendeteksi lokasi...</span>
-          </div>
+            <span id="weather-location" class="font-medium max-w-[150px] truncate">Jakarta</span>
+          </button>
 
-          <!-- Manual Refresh Weather Button -->
-          <button id="btn-refresh-weather" onclick="fetchRealtimeWeather(true)" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white" title="Perbarui cuaca & lokasi sekarang">
+          <button id="btn-refresh-weather" onclick="fetchWeather(true)" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white" title="Perbarui cuaca sekarang">
             <svg id="refresh-weather-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 105.64 5.64L4 9m16 6l-1.64 3.36"/>
             </svg>
           </button>
         </div>
 
-        <!-- Right: Timezone, Indonesian Date & Live Clock -->
+        <!-- Right: Timezone, Indonesian Date, Live Clock & Manual Fullscreen Button -->
         <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm">
-          <span id="live-timezone" class="hidden sm:inline-flex items-center gap-1.5 text-white/80">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-white/80">
             <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
             Asia/Jakarta
           </span>
@@ -356,8 +340,7 @@
           <span id="live-clock" class="font-bold text-base sm:text-xl tracking-wider text-white bg-white/15 px-3.5 py-1 rounded-xl border border-white/25 tabular-nums shadow-inner">
             00:00:00
           </span>
-          <!-- Manual Fullscreen Toggle -->
-          <button id="btn-fullscreen" onclick="toggleFullscreen()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white/85 hover:text-white" title="Toggle Fullscreen">
+          <button id="btn-fullscreen" onclick="toggleFullscreen()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white/85 hover:text-white" title="Toggle Fullscreen (Manual)">
             <svg id="icon-fullscreen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5h-4m4 0v-4m0 4l-5-5"/>
             </svg>
@@ -365,9 +348,14 @@
         </div>
       </header>
 
-      <!-- Main Structured Bento Grid (Matches Wireframe) -->
+      <!-- MAIN DASHBOARD VIEW -->
       <main id="view-dashboard" class="grid grid-cols-1 xl:grid-cols-12 gap-4 lg:gap-5 flex-1">
 
+        <!-- Left & Center Column (9 Cols on XL) -->
+        <div class="xl:col-span-9 flex flex-col gap-4 lg:gap-5 min-w-0">
+
+          <!-- Top Row: Greeting + Schedule Today & Calendar -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
             <!-- Greeting & Quick Links (5 Cols) -->
             <section class="lg:col-span-5 glass-panel p-6 flex flex-col justify-between gap-6">
               <div>
@@ -379,10 +367,9 @@
                 </h1>
               </div>
 
-              <!-- Quick App Icons: Gemini, Google, Gmail -->
               <div class="flex flex-col gap-4">
+                <!-- Quick App Icons: Gemini, Google, Gmail -->
                 <div class="flex items-center gap-3">
-                  <!-- Gemini -->
                   <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="glass-icon-btn w-12 h-12 rounded-2xl flex items-center justify-center" title="Gemini">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
                       <defs>
@@ -395,7 +382,6 @@
                       <path d="M12 2C12 7.52 16.48 12 22 12C16.48 12 12 16.48 12 22C12 16.48 7.52 12 2 12C7.52 12 12 7.52 12 2Z" fill="url(#geminiGrad)"/>
                     </svg>
                   </a>
-                  <!-- Google -->
                   <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="glass-icon-btn w-12 h-12 rounded-2xl flex items-center justify-center" title="Google">
                     <svg class="w-6 h-6" viewBox="0 0 24 24">
                       <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.05 3l3.3 2.55c1.92-1.77 3.03-4.38 3.03-7.45 0-.72-.06-1.4-.18-2.06H12z"/>
@@ -404,7 +390,6 @@
                       <path fill="#FBBC05" d="M12 5.83c1.66 0 3.15.57 4.32 1.7l3.24-3.24C17.6 2.46 15.05 1.4 12 1.4c-4.55 0-8.47 2.25-10.11 5.7l3.38 2.62C6.25 7.99 8.8 5.83 12 5.83z"/>
                     </svg>
                   </a>
-                  <!-- Gmail -->
                   <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="glass-icon-btn w-12 h-12 rounded-2xl flex items-center justify-center" title="Gmail">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
                       <path d="M4 6.5L12 12.5L20 6.5" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -414,27 +399,21 @@
                 </div>
 
                 <!-- Custom Quick Shortcut Pills -->
-                <div id="shortcuts-bar" class="flex flex-wrap items-center gap-2">
-                  <!-- Populated by JS -->
-                </div>
+                <div id="shortcuts-bar" class="flex flex-wrap items-center gap-2"></div>
               </div>
             </section>
 
             <!-- Schedule Today & Interactive Calendar Card (7 Cols) -->
             <section class="lg:col-span-7 glass-panel p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Left: Schedule Today -->
               <div class="flex flex-col justify-between gap-4 min-w-0">
                 <div>
                   <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-base font-semibold tracking-tight text-white">Schedule today</h2>
+                    <h2 class="text-base font-semibold tracking-tight text-white">Schedule Today</h2>
                     <button onclick="openAddTaskModal('today')" class="text-xs font-medium text-white hover:text-orange-100 bg-orange-500/35 hover:bg-orange-500/55 border border-orange-300/40 px-2.5 py-1 rounded-full transition">+ Tambah</button>
                   </div>
-                  <div id="schedule-today-list" class="flex flex-col gap-2 max-h-[175px] overflow-y-auto custom-scroll pr-1">
-                    <!-- Populated by JS -->
-                  </div>
+                  <div id="schedule-today-list" class="flex flex-col gap-2 max-h-[180px] overflow-y-auto custom-scroll pr-1"></div>
                 </div>
 
-                <!-- Google Calendar Shortcut Button -->
                 <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="glass-pill inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-white/95 hover:text-white w-fit">
                   <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <rect x="3" y="4" width="18" height="18" rx="2.5"/>
@@ -444,7 +423,7 @@
                 </a>
               </div>
 
-              <!-- Right: Interactive Monthly Calendar -->
+              <!-- Interactive Monthly Calendar -->
               <div class="flex flex-col justify-between bg-white/10 border border-white/20 rounded-2xl p-3.5 shadow-inner">
                 <div class="flex items-center justify-between mb-2.5">
                   <h2 id="calendar-month-year" class="text-sm font-semibold text-white">Desember 2026</h2>
@@ -460,22 +439,20 @@
                 <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-white/60 mb-1">
                   <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
                 </div>
-                <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center text-xs">
-                  <!-- Populated by JS -->
-                </div>
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
               </div>
             </section>
           </div>
 
-          <!-- BOTTOM ROW: 3 Regional Cards -->
-          <section id="regional-section" class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 flex-1">
+          <!-- Bottom Row: 3 Regional Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 flex-1">
             <!-- Regional 1 -->
-            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[265px]">
+            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[260px]">
               <div>
                 <div class="flex items-center justify-between mb-3">
                   <h2 class="text-base font-semibold text-white">Schedule Regional 1</h2>
                   <div class="flex items-center gap-1.5">
-                    <button onclick="openRegionalLinksModal('reg1')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Kelola tautan Regional 1">
+                    <button onclick="openRegionalLinksModal('reg1')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Edit tautan Regional 1">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                     </button>
                     <button onclick="openAddTaskModal('reg1')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white hover:text-orange-200 text-sm font-semibold" title="Tambah jadwal Regional 1">+</button>
@@ -487,12 +464,12 @@
             </div>
 
             <!-- Regional 2 -->
-            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[265px]">
+            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[260px]">
               <div>
                 <div class="flex items-center justify-between mb-3">
                   <h2 class="text-base font-semibold text-white">Schedule Regional 2</h2>
                   <div class="flex items-center gap-1.5">
-                    <button onclick="openRegionalLinksModal('reg2')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Kelola tautan Regional 2">
+                    <button onclick="openRegionalLinksModal('reg2')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Edit tautan Regional 2">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                     </button>
                     <button onclick="openAddTaskModal('reg2')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white hover:text-orange-200 text-sm font-semibold" title="Tambah jadwal Regional 2">+</button>
@@ -504,12 +481,12 @@
             </div>
 
             <!-- Regional 3 -->
-            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[265px]">
+            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[260px]">
               <div>
                 <div class="flex items-center justify-between mb-3">
                   <h2 class="text-base font-semibold text-white">Schedule Regional 3</h2>
                   <div class="flex items-center gap-1.5">
-                    <button onclick="openRegionalLinksModal('reg3')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Kelola tautan Regional 3">
+                    <button onclick="openRegionalLinksModal('reg3')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Edit tautan Regional 3">
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                     </button>
                     <button onclick="openAddTaskModal('reg3')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white hover:text-orange-200 text-sm font-semibold" title="Tambah jadwal Regional 3">+</button>
@@ -522,11 +499,11 @@
           </section>
         </div>
 
-        <!-- RIGHT FULL COLUMN (3 Cols on XL): All Schedule List & YouTube Widget -->
-        <aside id="right-column" class="xl:col-span-3 flex flex-col gap-4 lg:gap-5 min-w-0">
+        <!-- Right Column (3 Cols on XL): All Schedule List & YouTube Player -->
+        <aside class="xl:col-span-3 flex flex-col gap-4 lg:gap-5 min-w-0">
 
           <!-- All Schedule List Card -->
-          <section id="card-all-schedules" class="glass-panel p-5 flex flex-col gap-3 flex-1 min-h-[340px]">
+          <section class="glass-panel p-5 flex flex-col gap-3 flex-1 min-h-[340px]">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-semibold text-white">All Schedule List</h2>
               <span id="total-tasks-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-orange-500/30 text-orange-100 border border-orange-300/35">0 aktif</span>
@@ -557,13 +534,11 @@
             </form>
 
             <!-- Combined List -->
-            <div id="all-schedule-list" class="flex flex-col gap-2 flex-1 max-h-[280px] xl:max-h-[340px] overflow-y-auto custom-scroll pr-1 mt-1">
-              <!-- Populated by JS -->
-            </div>
+            <div id="all-schedule-list" class="flex flex-col gap-2 flex-1 max-h-[260px] xl:max-h-[320px] overflow-y-auto custom-scroll pr-1 mt-1"></div>
           </section>
 
           <!-- YouTube Video Player Widget -->
-          <section id="card-youtube" class="glass-panel p-4 flex flex-col gap-2.5">
+          <section class="glass-panel p-4 flex flex-col gap-2.5">
             <div class="flex items-center justify-between px-1">
               <div class="flex items-center gap-2">
                 <svg class="w-5 h-5 text-red-500 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
@@ -571,7 +546,7 @@
                 </svg>
                 <span class="text-sm font-semibold text-white">YouTube Player</span>
               </div>
-              <button onclick="openSettingsModal('youtube')" class="text-[11px] text-white/75 hover:text-orange-200 transition">Ganti Video</button>
+              <button onclick="openSettingsModal('youtube')" class="text-[11px] text-white/75 hover:text-orange-200 transition">Pengaturan</button>
             </div>
             <div class="rounded-2xl overflow-hidden border border-white/20 bg-black/40 shadow-inner aspect-video">
               <iframe
@@ -585,96 +560,69 @@
                 title="YouTube Video Player">
               </iframe>
             </div>
+            <!-- Inline Quick URL Switcher (Dark Glass Input) -->
+            <form onsubmit="handleQuickYoutubeSwitch(event)" class="flex items-center gap-1.5">
+              <input id="quick-yt-input" type="text" placeholder="Paste URL / ID YouTube..." class="glass-input flex-1 rounded-xl px-2.5 py-1.5 text-[11px]" />
+              <button type="submit" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-orange-500/80 border border-white/20 text-[11px] font-medium text-white transition">Putar</button>
+            </form>
           </section>
 
         </aside>
       </main>
 
-      <!-- SPA VIEW: TELEGRAM HUB -->
+      <!-- TELEGRAM HUB VIEW (SPA Tab — Pure Client-Side, No Bot Token / No External API Calls) -->
       <section id="view-telegram" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 flex-1">
-        <!-- Left Info & Quick Launch -->
-        <div class="lg:col-span-5 flex flex-col gap-4 lg:gap-5">
-          <div class="glass-panel p-6 flex flex-col gap-4">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500/25 border border-sky-300/40 flex items-center justify-center text-sky-300">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                </svg>
-              </div>
-              <div>
-                <h2 class="text-xl font-bold text-white">Telegram Hub</h2>
-                <p class="text-xs text-white/70">Akses cepat, channel kustom & Bot API</p>
-              </div>
+        <!-- Left: Quick Launch Telegram Web -->
+        <div class="lg:col-span-5 glass-panel p-6 flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/25 border border-sky-300/40 flex items-center justify-center text-sky-300">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
             </div>
-
-            <div class="bg-amber-500/15 border border-amber-300/30 rounded-2xl p-3.5 text-xs text-amber-100 leading-relaxed">
-              <strong>Catatan Keamanan:</strong> Telegram Web memblokir penyematan di dalam <code>&lt;iframe&gt;</code> (kebijakan <em>X-Frame-Options / CSP</em>) demi melindungi akun Anda. Gunakan tombol di bawah untuk membukanya secara aman di jendela popup atau tab baru.
-            </div>
-
-            <div class="flex flex-wrap gap-2.5">
-              <button onclick="openTelegramPopup()" class="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-xs font-semibold text-white shadow-lg shadow-sky-500/25 transition">
-                Buka Popup Telegram Web
-              </button>
-              <a href="https://web.telegram.org/k/" target="_blank" rel="noopener noreferrer" class="glass-pill px-4 py-2.5 rounded-xl text-xs font-semibold text-white text-center">
-                Tab Baru ↗
-              </a>
+            <div>
+              <h2 class="text-xl font-bold text-white">Telegram Hub</h2>
+              <p class="text-xs text-white/70">Akses cepat & pintasan grup/channel pribadi</p>
             </div>
           </div>
 
-          <!-- Telegram Channel / Group Shortcuts -->
-          <div class="glass-panel p-6 flex flex-col gap-4 flex-1">
-            <h3 class="text-base font-semibold text-white">Pintasan Channel / Grup Telegram</h3>
-            <form onsubmit="addTelegramShortcut(event)" class="flex flex-col gap-2">
-              <input id="tg-sc-name" type="text" required placeholder="Nama channel / grup..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-              <div class="flex gap-2">
-                <input id="tg-sc-url" type="url" required placeholder="https://t.me/..." class="glass-input flex-1 rounded-xl px-3 py-2 text-xs" />
-                <button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs font-semibold text-white transition">Tambah</button>
-              </div>
-            </form>
-            <div id="tg-shortcuts-list" class="flex flex-col gap-2 max-h-[240px] overflow-y-auto custom-scroll pr-1"></div>
+          <p class="text-xs text-white/80 leading-relaxed bg-white/10 border border-white/15 rounded-2xl p-4">
+            Halaman ini aman digunakan tanpa menyimpan token atau kredensial apa pun. Buka <strong>Telegram Web A / K</strong> langsung melalui tab baru atau jendela popup di bawah ini.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://web.telegram.org/k/" target="_blank" rel="noopener noreferrer" class="glass-pill px-4 py-3 rounded-2xl flex items-center justify-between text-sm font-semibold text-white hover:border-sky-300/60">
+              <span>Telegram Web K</span>
+              <span class="text-sky-300">↗</span>
+            </a>
+            <a href="https://web.telegram.org/a/" target="_blank" rel="noopener noreferrer" class="glass-pill px-4 py-3 rounded-2xl flex items-center justify-between text-sm font-semibold text-white hover:border-sky-300/60">
+              <span>Telegram Web A</span>
+              <span class="text-sky-300">↗</span>
+            </a>
           </div>
+
+          <button onclick="openTelegramPopup('https://web.telegram.org/k/')" class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-xs font-semibold text-white shadow-lg shadow-sky-500/25 transition">
+            Buka di Jendela Popup Telegram
+          </button>
         </div>
 
-        <!-- Right: Quick Send Message via Telegram Bot API -->
+        <!-- Right: Customizable Telegram Shortcuts (CRUD) -->
         <div class="lg:col-span-7 glass-panel p-6 flex flex-col gap-4">
           <div class="flex items-center justify-between border-b border-white/15 pb-3">
             <div>
-              <h3 class="text-lg font-semibold text-white">Kirim Pesan Cepat via Telegram Bot API</h3>
-              <p class="text-xs text-white/65">Bot Token & Chat ID disimpan secara lokal di browser Anda.</p>
+              <h3 class="text-lg font-semibold text-white">Pintasan Grup / Channel / Kontak</h3>
+              <p class="text-xs text-white/65">Semua pintasan tersimpan lokal di browser Anda.</p>
             </div>
-            <button type="button" onclick="saveTelegramBotConfig()" class="glass-pill px-3 py-1.5 rounded-xl text-xs font-medium text-sky-200 hover:text-white">Simpan Kredensial</button>
+            <button onclick="openTelegramShortcutModal()" class="px-3.5 py-1.5 rounded-xl bg-sky-500/80 hover:bg-sky-400 text-xs font-semibold text-white transition">+ Tambah</button>
           </div>
 
-          <form onsubmit="sendTelegramBotMessage(event)" class="flex flex-col gap-4 flex-1">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="text-xs text-white/80 mb-1 block">Bot Token</label>
-                <input id="tg-bot-token" type="password" placeholder="123456:ABC-DEF..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-              </div>
-              <div>
-                <label class="text-xs text-white/80 mb-1 block">Chat ID</label>
-                <input id="tg-chat-id" type="text" placeholder="-1001234567890" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-              </div>
-            </div>
-
-            <div class="flex flex-col flex-1">
-              <label class="text-xs text-white/80 mb-1 block">Isi Pesan</label>
-              <textarea id="tg-message-text" rows="5" required placeholder="Tulis pesan atau pengingat yang ingin dikirim ke Telegram..." class="glass-input w-full rounded-xl px-3 py-2.5 text-sm resize-none flex-1"></textarea>
-            </div>
-
-            <div class="flex items-center justify-between gap-3">
-              <span id="tg-send-status" class="text-xs text-white/70"></span>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-xs font-semibold text-white shadow-lg shadow-sky-500/25 transition">
-                Kirim Pesan Sekarang
-              </button>
-            </div>
-          </form>
+          <div id="tg-shortcuts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto custom-scroll pr-1"></div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- Add Shortcut Modal -->
+  <!-- MODAL: Add Quick Shortcut -->
   <div id="modal-shortcut" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
     <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
       <div class="flex items-center justify-between">
@@ -684,11 +632,11 @@
       <form onsubmit="saveNewShortcut(event)" class="flex flex-col gap-3">
         <div>
           <label class="text-xs text-white/80 mb-1 block">Nama Shortcut</label>
-          <input id="shortcut-name-input" type="text" required placeholder="Contoh: GitHub" class="w-full bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-sm text-white placeholder-white/45 focus:outline-none focus:border-orange-300" />
+          <input id="shortcut-name-input" type="text" required placeholder="Contoh: GitHub" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
         </div>
         <div>
           <label class="text-xs text-white/80 mb-1 block">URL Tujuan</label>
-          <input id="shortcut-url-input" type="url" required placeholder="https://github.com" class="w-full bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-sm text-white placeholder-white/45 focus:outline-none focus:border-orange-300" />
+          <input id="shortcut-url-input" type="url" required placeholder="https://github.com" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
         </div>
         <div class="flex justify-end gap-2 mt-2">
           <button type="button" onclick="closeModal('modal-shortcut')" class="px-4 py-2 rounded-xl text-xs text-white/80 hover:bg-white/15">Batal</button>
@@ -698,7 +646,7 @@
     </div>
   </div>
 
-  <!-- Add Task Modal -->
+  <!-- MODAL: Add/Edit Task with Deadline -->
   <div id="modal-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
     <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
       <div class="flex items-center justify-between">
@@ -731,7 +679,7 @@
     </div>
   </div>
 
-  <!-- Regional Links Edit Modal -->
+  <!-- MODAL: Edit Regional App Links (Per Regional) -->
   <div id="modal-regional-links" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
     <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
       <div class="flex items-center justify-between">
@@ -764,7 +712,32 @@
     </div>
   </div>
 
-  <!-- Settings & Background Switcher Modal -->
+  <!-- MODAL: Add / Edit Telegram Shortcut -->
+  <div id="modal-tg-shortcut" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-tg-title" class="text-lg font-semibold">Tambah Pintasan Telegram</h3>
+        <button onclick="closeModal('modal-tg-shortcut')" class="text-white/70 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="saveTelegramShortcut(event)" class="flex flex-col gap-3">
+        <input id="tg-edit-id" type="hidden" />
+        <div>
+          <label class="text-xs text-white/80 mb-1 block">Nama Grup / Channel / Kontak</label>
+          <input id="tg-sc-name" type="text" required placeholder="Contoh: Tim Kerja" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs text-white/80 mb-1 block">URL Tautan Telegram</label>
+          <input id="tg-sc-url" type="url" required placeholder="https://t.me/..." class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 mt-2">
+          <button type="button" onclick="closeModal('modal-tg-shortcut')" class="px-4 py-2 rounded-xl text-xs text-white/80 hover:bg-white/15">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-white">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Settings & Background Switcher -->
   <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
     <div class="glass-panel w-full max-w-xl max-h-[92vh] overflow-y-auto custom-scroll p-6 flex flex-col gap-5 border border-white/30">
       <div class="flex items-center justify-between border-b border-white/15 pb-3">
@@ -778,8 +751,27 @@
       <form onsubmit="saveSettings(event)" class="flex flex-col gap-5">
         <!-- Profile -->
         <div>
-          <label class="text-xs font-semibold uppercase tracking-wider text-orange-200 mb-2 block">Profil</label>
-          <input id="set-name" type="text" placeholder="Nama sapaan Anda..." class="w-full bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-orange-300" />
+          <label class="text-xs font-semibold uppercase tracking-wider text-orange-200 mb-2 block">Nama Sapaan</label>
+          <input id="set-name" type="text" placeholder="Nama Anda..." class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+
+        <!-- Weather Location Settings (Open-Meteo, manual coordinates) -->
+        <div id="section-weather" class="border-t border-white/15 pt-4 flex flex-col gap-3">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-orange-200">Lokasi Cuaca (Open-Meteo)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="text-[11px] text-white/75 mb-1 block">Nama Kota</label>
+              <input id="set-weather-city" type="text" placeholder="Jakarta" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-white/75 mb-1 block">Latitude</label>
+              <input id="set-weather-lat" type="number" step="0.0001" placeholder="-6.2088" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-white/75 mb-1 block">Longitude</label>
+              <input id="set-weather-lon" type="number" step="0.0001" placeholder="106.8456" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+            </div>
+          </div>
         </div>
 
         <!-- Background Photo & Moving Video Controls -->
@@ -792,13 +784,11 @@
             </div>
           </div>
 
-          <!-- Background URL Input -->
           <div>
             <label id="bg-url-label" class="text-[11px] text-white/75 mb-1 block">URL Foto Background</label>
-            <input id="set-bg-url" type="text" placeholder="https://..." class="w-full bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-xs text-white placeholder-white/45 focus:outline-none focus:border-orange-300" />
+            <input id="set-bg-url" type="text" placeholder="https://..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
           </div>
 
-          <!-- Upload File from Device -->
           <div class="flex flex-wrap items-center gap-2">
             <label class="glass-pill cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-white hover:border-orange-300">
               <svg class="w-4 h-4 text-orange-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -807,10 +797,9 @@
               Upload dari Perangkat
               <input id="set-bg-file" type="file" accept="image/*,video/mp4,video/webm" class="hidden" onchange="handleBgFileUpload(event)" />
             </label>
-            <span id="bg-file-status" class="text-[11px] text-white/60">Mendukung JPG, PNG, WebP, MP4, WebM</span>
+            <span id="bg-file-status" class="text-[11px] text-white/60">JPG, PNG, WebP, MP4, WebM</span>
           </div>
 
-          <!-- Built-in Presets -->
           <div class="flex flex-col gap-1.5">
             <span class="text-[11px] text-white/70">Preset Cepat:</span>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
@@ -821,11 +810,10 @@
             </div>
           </div>
 
-          <!-- Sliders: Blur Kaca & Overlay Gelap -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
               <div class="flex items-center justify-between text-[11px] mb-1.5">
-                <span class="text-white/80">Blur Kaca (Glass Blur)</span>
+                <span class="text-white/80">Glass Blur</span>
                 <span id="label-blur-val" class="font-semibold text-orange-200">24px</span>
               </div>
               <input id="set-glass-blur" type="range" min="4" max="44" value="24" class="glass-slider" oninput="previewGlassBlur(this.value)" />
@@ -840,34 +828,10 @@
           </div>
         </div>
 
-        <!-- Spotify URL -->
-        <div class="border-t border-white/15 pt-4">
-          <label class="text-xs font-semibold uppercase tracking-wider text-orange-200 mb-1.5 block">Spotify Playlist / Track / Album URL</label>
-          <input id="set-spotify" type="text" placeholder="https://open.spotify.com/playlist/..." class="w-full bg-white/15 border border-white/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-300" />
-          <p class="text-[11px] text-white/55 mt-1">Paste link Spotify biasa — otomatis diubah menjadi embed player.</p>
-        </div>
-
-        <!-- Regional Default Links -->
-        <div class="border-t border-white/15 pt-4 flex flex-col gap-3">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-orange-200">Tautan Ikon Aplikasi Regional</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- YouTube URL -->
-        <div class="border-t border-white/15 pt-4">
+        <div id="section-youtube" class="border-t border-white/15 pt-4">
           <label class="text-xs font-semibold uppercase tracking-wider text-orange-200 mb-1.5 block">YouTube Video / Playlist URL atau ID</label>
           <input id="set-youtube" type="text" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-          <p class="text-[11px] text-white/55 mt-1">Paste link YouTube biasa, youtu.be, playlist, atau ID video — otomatis diubah menjadi embed.</p>
-        </div>
-
-        <!-- Auto Fullscreen Toggle -->
-        <div class="border-t border-white/15 pt-4 flex items-center justify-between gap-3">
-          <div>
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-orange-200">Auto-Fullscreen</h4>
-            <p class="text-[11px] text-white/60">Otomatis aktifkan fullscreen saat halaman pertama kali dibuka/diklik.</p>
-          </div>
-          <label class="inline-flex items-center cursor-pointer">
-            <input id="set-auto-fullscreen" type="checkbox" class="sr-only peer" />
-            <div class="w-10 h-5 bg-white/20 rounded-full peer peer-checked:bg-orange-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
-          </label>
         </div>
 
         <!-- Footer Actions -->
@@ -886,15 +850,19 @@
   <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden glass-panel px-4 py-2.5 text-xs font-medium text-white border border-orange-300/50 shadow-2xl"></div>
 
   <script>
-    const STORAGE_KEY = 'spatial_glass_dashboard_v3';
+    const STORAGE_KEY = 'spatial_glass_dashboard_safe_v1';
 
     const DEFAULT_STATE = {
       name: 'Name',
-      bgType: 'image', // 'image' | 'video'
+      bgType: 'image',
       bgUrl: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80',
       glassBlur: 24,
       bgOverlay: 38,
-      autoFullscreen: true,
+      weather: {
+        city: 'Jakarta',
+        lat: -6.2088,
+        lon: 106.8456
+      },
       youtubeUrl: 'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0',
       regionalLinksByRegion: {
         reg1: {
@@ -916,14 +884,10 @@
           ig: 'https://www.instagram.com'
         }
       },
-      telegram: {
-        botToken: '',
-        chatId: '',
-        shortcuts: [
-          { id: 'tg1', name: 'Telegram Web', url: 'https://web.telegram.org/k/' },
-          { id: 'tg2', name: 'Telegram Tips', url: 'https://t.me/telegram' }
-        ]
-      },
+      telegramShortcuts: [
+        { id: 'tg1', name: 'Telegram Web K', url: 'https://web.telegram.org/k/' },
+        { id: 'tg2', name: 'Telegram Tips', url: 'https://t.me/telegram' }
+      ],
       shortcuts: [
         { id: 's1', name: 'GitHub', url: 'https://github.com' },
         { id: 's2', name: 'YouTube', url: 'https://youtube.com' },
@@ -950,7 +914,7 @@
     let currentFilter = 'all';
     let calViewDate = new Date();
     let pendingBgType = state.bgType;
-    let currentObjectUrl = null; // For large uploaded videos/photos not saved in localStorage
+    let currentObjectUrl = null;
 
     function loadState() {
       try {
@@ -960,21 +924,47 @@
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
           ...parsed,
+          weather: { ...DEFAULT_STATE.weather, ...(parsed.weather || {}) },
           regionalLinksByRegion: {
             reg1: { ...DEFAULT_STATE.regionalLinksByRegion.reg1, ...(parsed.regionalLinksByRegion?.reg1 || {}) },
             reg2: { ...DEFAULT_STATE.regionalLinksByRegion.reg2, ...(parsed.regionalLinksByRegion?.reg2 || {}) },
             reg3: { ...DEFAULT_STATE.regionalLinksByRegion.reg3, ...(parsed.regionalLinksByRegion?.reg3 || {}) }
-          },
-          telegram: {
-            ...DEFAULT_STATE.telegram,
-            ...(parsed.telegram || {})
           }
         };
       } catch {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
-    /* Convert standard YouTube URL / ID / Playlist to Embed URL */
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    /* Manual Fullscreen Toggle (Only triggered by user click) */
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    /* Convert YouTube URL / ID / Playlist to Embed URL */
     function toYoutubeEmbedUrl(input) {
       if (!input) return DEFAULT_STATE.youtubeUrl;
       const trimmed = input.trim();
@@ -994,55 +984,19 @@
       return DEFAULT_STATE.youtubeUrl;
     }
 
-    /* Fullscreen Helpers */
-    function requestFullscreenSafe() {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      }
-    }
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        requestFullscreenSafe();
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-    function setupAutoFullscreen() {
-      if (!state.autoFullscreen) return;
-      requestFullscreenSafe();
-      const onceHandler = () => {
-        if (state.autoFullscreen) requestFullscreenSafe();
-        window.removeEventListener('pointerdown', onceHandler);
-        window.removeEventListener('click', onceHandler);
-      };
-      window.addEventListener('pointerdown', onceHandler, { once: true });
-      window.addEventListener('click', onceHandler, { once: true });
-    }
+    function handleQuickYoutubeSwitch(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-yt-input');
+      const val = input.value.trim();
+      if (!val) return;
+      state.youtubeUrl = toYoutubeEmbedUrl(val);
+      input.value = '';
+      saveState();
+      renderProfile();
+      showToast('Video YouTube diperbarui');
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
-    }
-
-    /* Convert standard Spotify URL to Embed URL */
-    function toSpotifyEmbedUrl(url) {
-      if (!url) return DEFAULT_STATE.spotifyUrl;
-      const trimmed = url.trim();
-      if (trimmed.includes('open.spotify.com/embed/')) {
-        return trimmed.includes('theme=') ? trimmed : `${trimmed}${trimmed.includes('?') ? '&' : '?'}theme=0`;
-      }
-      const match = trimmed.match(/open\.spotify\.com\/(intl-[a-z]+\/)?(playlist|track|album|episode|show)\/([a-zA-Z0-9]+)/);
-      if (match) {
-        return `https://open.spotify.com/embed/${match[2]}/${match[3]}?utm_source=generator&theme=0`;
-      }
-      return DEFAULT_STATE.spotifyUrl;
-    }
-
-    /* Apply Photo or Moving Video Background + Glass Variables */
+    /* Background System */
     function renderBackground() {
       const imgEl = document.getElementById('bg-image');
       const vidEl = document.getElementById('bg-video');
@@ -1055,12 +1009,16 @@
         if (vidEl.src !== state.bgUrl) {
           vidEl.src = state.bgUrl;
           vidEl.play().catch(() => {});
-    /* Render Greeting & YouTube */
-    function renderProfile() {
-      document.getElementById('greeting-name').textContent = state.name || 'Name';
-      const iframe = document.getElementById('youtube-iframe');
-      if (iframe && iframe.src !== state.youtubeUrl) {
-        iframe.src = state.youtubeUrl;
+        }
+      } else {
+        vidEl.classList.add('hidden');
+        vidEl.removeAttribute('src');
+        if (state.bgUrl) {
+          imgEl.src = state.bgUrl;
+          imgEl.classList.remove('hidden');
+        } else {
+          imgEl.classList.add('hidden');
+        }
       }
     }
 
@@ -1079,7 +1037,6 @@
       const btnImg = document.getElementById('btn-bg-type-image');
       const btnVid = document.getElementById('btn-bg-type-video');
       const label = document.getElementById('bg-url-label');
-
       if (type === 'video') {
         btnVid.className = 'px-3 py-1 rounded-lg font-medium bg-orange-500 text-white transition';
         btnImg.className = 'px-3 py-1 rounded-lg font-medium text-white/75 hover:text-white transition';
@@ -1113,38 +1070,33 @@
         currentObjectUrl = null;
       }
 
-      // If small enough (< 3MB), convert to Data URL so it persists in localStorage
       if (file.size <= 3 * 1024 * 1024) {
         const reader = new FileReader();
         reader.onload = () => {
-          const dataUrl = reader.result;
-          document.getElementById('set-bg-url').value = dataUrl;
+          document.getElementById('set-bg-url').value = reader.result;
           state.bgType = pendingBgType;
-          state.bgUrl = dataUrl;
+          state.bgUrl = reader.result;
           renderBackground();
           const saved = saveState();
-          statusEl.textContent = saved
-            ? `Dipilih: ${file.name} (Tersimpan)`
-            : `Dipilih: ${file.name} (Sesi ini saja)`;
+          statusEl.textContent = saved ? `Tersimpan: ${file.name}` : `Aktif sesi ini: ${file.name}`;
         };
         reader.readAsDataURL(file);
       } else {
-        // Large video/photo: use Object URL immediately for smooth playback without crashing localStorage
         currentObjectUrl = URL.createObjectURL(file);
         document.getElementById('set-bg-url').value = '';
         state.bgType = pendingBgType;
         state.bgUrl = currentObjectUrl;
         renderBackground();
-        statusEl.textContent = `Diputar: ${file.name} (File besar, aktif selama tab dibuka)`;
+        statusEl.textContent = `File besar diputar sesi ini: ${file.name}`;
         showToast('File besar diterapkan untuk sesi ini.');
       }
     }
 
-    /* Live Clock & Indonesian Date */
+    /* Live Clock & Indonesian Date (Asia/Jakarta) */
     function updateClock() {
       const now = new Date();
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jakarta';
-      const dateStr = new Intl.DateTimeFormat('id-ID', {
+      const tz = 'Asia/Jakarta';
+      document.getElementById('live-date').textContent = new Intl.DateTimeFormat('id-ID', {
         timeZone: tz,
         weekday: 'long',
         day: 'numeric',
@@ -1152,102 +1104,90 @@
         year: 'numeric'
       }).format(now);
 
-      const timeStr = new Intl.DateTimeFormat('en-GB', {
+      document.getElementById('live-clock').textContent = new Intl.DateTimeFormat('en-GB', {
         timeZone: tz,
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: false
       }).format(now);
-
-      document.getElementById('live-timezone').innerHTML =
-        `<span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>${tz}`;
-      document.getElementById('live-date').textContent = dateStr;
-      document.getElementById('live-clock').textContent = timeStr;
     }
 
-    /* Online Real-Time Weather & Location (Open-Meteo + Geolocation + ipapi.co fallback) */
-    async function fetchRealtimeWeather(manual = false) {
+    /* Weather via Open-Meteo (No IP lookup, No GPS prompt) */
+    async function fetchWeather(manual = false) {
       const tempEl = document.getElementById('weather-temp');
       const humEl = document.getElementById('weather-humidity');
       const locEl = document.getElementById('weather-location');
       const icon = document.getElementById('refresh-weather-icon');
 
+      const lat = Number(state.weather.lat) || -6.2088;
+      const lon = Number(state.weather.lon) || 106.8456;
+      locEl.textContent = state.weather.city || 'Jakarta';
       icon.classList.add('animate-spin');
-      if (manual) locEl.textContent = 'Memperbarui...';
-
-      let lat = -6.2088;
-      let lon = 106.8456;
-      let cityName = 'Jakarta';
-
-      // Step 1: Try browser Geolocation
-      const getGeo = () => new Promise((resolve, reject) => {
-        if (!navigator.geolocation) return reject(new Error('No geolocation'));
-        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 });
-      });
 
       try {
-        const pos = await getGeo();
-        lat = pos.coords.latitude;
-        lon = pos.coords.longitude;
-        // Reverse geocode via Open-Meteo / Nominatim
-        try {
-          const revRes = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
-          if (revRes.ok) {
-            const rev = await revRes.json();
-            cityName = rev.address?.city || rev.address?.town || rev.address?.county || rev.address?.state || 'Lokasi Anda';
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FJakarta`);
+        if (res.ok) {
+          const data = await res.json();
+          const cur = data.current;
+          if (cur) {
+            tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
+            humEl.textContent = `${Math.round(cur.relative_humidity_2m)}%`;
           }
-        } catch {
-          cityName = 'Lokasi Anda';
         }
+        if (manual) showToast(`Cuaca ${locEl.textContent} diperbarui`);
       } catch {
-        // Step 2: Fallback to IP location (ipapi.co)
-        try {
-          const ipRes = await fetch('https://ipapi.co/json/');
-          if (ipRes.ok) {
-            const ip = await ipRes.json();
-            if (ip.latitude && ip.longitude) {
-              lat = ip.latitude;
-              lon = ip.longitude;
-            }
-            if (ip.city) cityName = ip.city;
-          }
-        } catch {
-          cityName = 'Jakarta';
-        }
+        tempEl.textContent = '--°C';
+        humEl.textContent = '--%';
+      } finally {
+        icon.classList.remove('animate-spin');
       }
+    }
 
-    /* Render Regional App Icon Buttons (Separate per Regional) */
+    /* Render Greeting & YouTube */
+    function renderProfile() {
+      document.getElementById('greeting-name').textContent = state.name || 'Name';
+      const iframe = document.getElementById('youtube-iframe');
+      if (iframe && iframe.src !== state.youtubeUrl) {
+        iframe.src = state.youtubeUrl;
+      }
+    }
+
+    /* Render Quick Shortcuts */
+    function renderShortcuts() {
+      const bar = document.getElementById('shortcuts-bar');
+      const addBtn = `
+        <button onclick="openShortcutModal()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white hover:text-orange-200 text-lg font-light" title="Tambah shortcut">+</button>
+      `;
+      const pills = state.shortcuts.map(sc => `
+        <div class="group relative inline-flex items-center">
+          <a href="${escapeAttr(sc.url)}" target="_blank" rel="noopener noreferrer" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white/95 hover:text-white pr-4">
+            ${escapeHtml(sc.name)}
+          </a>
+          <button onclick="deleteShortcut('${sc.id}')" class="opacity-0 group-hover:opacity-100 absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] leading-none flex items-center justify-center transition" title="Hapus">×</button>
+        </div>
+      `).join('');
+      bar.innerHTML = addBtn + pills;
+    }
+
+    /* Render Regional App Links (Separate per Regional) */
     function renderRegionalIcons() {
       ['reg1', 'reg2', 'reg3'].forEach(regKey => {
         const links = state.regionalLinksByRegion[regKey] || DEFAULT_STATE.regionalLinksByRegion[regKey];
-        const iconsHtml = `
+        document.getElementById(`links-${regKey}`).innerHTML = `
           <a href="${escapeAttr(links.sheets)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Google Sheets (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="4" y="3" width="16" height="18" rx="2.5"/>
-              <path d="M4 9h16M4 15h16M10 9v12"/>
-            </svg>
+            <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>
           </a>
           <a href="${escapeAttr(links.drive)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Google Drive (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-              <path d="M8 4h8l5 9-4 7H7L3 13 8 4z"/>
-              <path d="M8 4l5 9-6 7M21 13H9"/>
-            </svg>
+            <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h8l5 9-4 7H7L3 13 8 4z"/><path d="M8 4l5 9-6 7M21 13H9"/></svg>
           </a>
           <a href="${escapeAttr(links.folder)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Folder (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-              <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
-            </svg>
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
           </a>
           <a href="${escapeAttr(links.ig)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Instagram (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-pink-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
-            </svg>
+            <svg class="w-5 h-5 text-pink-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
           </a>
         `;
-        document.getElementById(`links-${regKey}`).innerHTML = iconsHtml;
       });
     }
 
@@ -1282,8 +1222,7 @@
       if (!deadline) return '';
       const d = new Date(deadline);
       if (isNaN(d.getTime())) return '';
-      const now = new Date();
-      const diffHours = (d - now) / (1000 * 60 * 60);
+      const diffHours = (d - new Date()) / (1000 * 60 * 60);
       const formatted = new Intl.DateTimeFormat('id-ID', {
         day: '2-digit',
         month: 'short',
@@ -1291,18 +1230,14 @@
         minute: '2-digit'
       }).format(d);
 
-      let colorClass = 'bg-white/15 text-white/80';
+      let colorClass = 'bg-white/15 text-white/85';
       if (!done) {
-        if (diffHours < 0) {
-          colorClass = 'bg-red-500/40 text-red-100 border border-red-400/50';
-        } else if (diffHours <= 24) {
-          colorClass = 'bg-amber-500/40 text-amber-100 border border-amber-300/50';
-        }
+        if (diffHours < 0) colorClass = 'bg-red-500/45 text-red-100 border border-red-400/50';
+        else if (diffHours <= 24) colorClass = 'bg-amber-500/45 text-amber-100 border border-amber-300/50';
       }
       return `<span class="text-[9px] font-medium px-1.5 py-0.5 rounded-full whitespace-nowrap ${colorClass}">⏰ ${formatted}</span>`;
     }
 
-    /* Render Tasks across Cards */
     function taskItemHtml(task, showBadge = false) {
       const meta = CATEGORY_META[task.category] || CATEGORY_META.today;
       const deadlineHtml = formatDeadlineBadge(task.deadline, task.done);
@@ -1327,81 +1262,29 @@
         reg2: 'schedule-reg2-list',
         reg3: 'schedule-reg3-list'
       };
-
       Object.entries(groups).forEach(([cat, elId]) => {
         const list = state.tasks.filter(t => t.category === cat);
-        const container = document.getElementById(elId);
-        container.innerHTML = list.length
+        document.getElementById(elId).innerHTML = list.length
           ? list.map(t => taskItemHtml(t, false)).join('')
           : `<p class="text-[11px] text-white/50 italic py-2 px-1">Belum ada jadwal.</p>`;
       });
 
-      const filtered = currentFilter === 'all'
-        ? state.tasks
-        : state.tasks.filter(t => t.category === currentFilter);
-
+      const filtered = currentFilter === 'all' ? state.tasks : state.tasks.filter(t => t.category === currentFilter);
       document.getElementById('total-tasks-badge').textContent = state.tasks.filter(t => !t.done).length + ' aktif';
-      const allContainer = document.getElementById('all-schedule-list');
-      allContainer.innerHTML = filtered.length
+      document.getElementById('all-schedule-list').innerHTML = filtered.length
         ? filtered.map(t => taskItemHtml(t, true)).join('')
         : `<p class="text-xs text-white/50 italic py-4 text-center">Tidak ada jadwal di kategori ini.</p>`;
     }
 
-    /* Interactive Monthly Calendar */
-    function renderCalendar() {
-      const year = calViewDate.getFullYear();
-      const month = calViewDate.getMonth();
-      const today = new Date();
-
-      const monthName = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(calViewDate);
-      document.getElementById('calendar-month-year').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<span class="h-7"></span>`;
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
-        html += `
-          <button
-            onclick="openAddTaskModal('today', '${d} ${monthName}')"
-            class="h-7 w-7 mx-auto rounded-lg flex items-center justify-center text-[11px] font-medium transition
-              ${isToday
-                ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white font-bold shadow-[0_0_12px_rgba(249,115,22,0.7)]'
-                : 'text-white/90 hover:bg-white/20 hover:text-white'}"
-            title="Tambah jadwal tanggal ${d}">
-            ${d}
-          </button>
-        `;
-      }
-      document.getElementById('calendar-grid').innerHTML = html;
-    }
-
-    function changeCalendarMonth(delta) {
-      calViewDate.setMonth(calViewDate.getMonth() + delta);
-      renderCalendar();
-    }
-
-    /* Actions: Tasks */
     function toggleTask(id) {
       const t = state.tasks.find(item => item.id === id);
-      if (t) {
-        t.done = !t.done;
-        saveState();
-        renderTasks();
-      }
+      if (t) { t.done = !t.done; saveState(); renderTasks(); }
     }
-
     function deleteTask(id) {
       state.tasks = state.tasks.filter(item => item.id !== id);
       saveState();
       renderTasks();
     }
-
     function handleQuickAddTask(e) {
       e.preventDefault();
       const input = document.getElementById('quick-task-input');
@@ -1409,13 +1292,7 @@
       const cat = document.getElementById('quick-task-category').value;
       const text = input.value.trim();
       if (!text) return;
-      state.tasks.unshift({
-        id: 't' + Date.now(),
-        text,
-        category: cat,
-        deadline: deadlineInput.value || '',
-        done: false
-      });
+      state.tasks.unshift({ id: 't' + Date.now(), text, category: cat, deadline: deadlineInput.value || '', done: false });
       input.value = '';
       deadlineInput.value = '';
       saveState();
@@ -1426,12 +1303,121 @@
     function setFilter(cat) {
       currentFilter = cat;
       document.querySelectorAll('.filter-btn').forEach(btn => {
-        const active = btn.dataset.filter === cat;
-        btn.className = active
+        btn.className = btn.dataset.filter === cat
           ? 'filter-btn active px-2.5 py-1 rounded-full bg-orange-500 text-white font-medium shrink-0'
           : 'filter-btn px-2.5 py-1 rounded-full glass-pill text-white/85 shrink-0';
       });
       renderTasks();
+    }
+
+    /* Interactive Calendar */
+    function renderCalendar() {
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      const today = new Date();
+      const monthName = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(calViewDate);
+      document.getElementById('calendar-month-year').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += `<span class="h-7"></span>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+        html += `<button onclick="openAddTaskModal('today', '${d} ${monthName}')" class="h-7 w-7 mx-auto rounded-lg flex items-center justify-center text-[11px] font-medium transition ${isToday ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white font-bold shadow-[0_0_12px_rgba(249,115,22,0.7)]' : 'text-white/90 hover:bg-white/20 hover:text-white'}">${d}</button>`;
+      }
+      document.getElementById('calendar-grid').innerHTML = html;
+    }
+
+    function changeCalendarMonth(delta) {
+      calViewDate.setMonth(calViewDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    /* SPA View Switcher */
+    function switchView(view) {
+      const dash = document.getElementById('view-dashboard');
+      const tg = document.getElementById('view-telegram');
+      document.getElementById('nav-home').classList.toggle('active', view === 'dashboard');
+      document.getElementById('nav-telegram').classList.toggle('active', view === 'telegram');
+      if (view === 'telegram') {
+        dash.classList.add('hidden');
+        tg.classList.remove('hidden');
+        renderTelegramShortcuts();
+      } else {
+        tg.classList.add('hidden');
+        dash.classList.remove('hidden');
+      }
+    }
+
+    /* Telegram Hub Logic (Pure Client-Side Links) */
+    function openTelegramPopup(url) {
+      window.open(url, 'TelegramWeb', 'width=960,height=720,resizable=yes,scrollbars=yes');
+    }
+
+    function renderTelegramShortcuts() {
+      const list = state.telegramShortcuts || [];
+      const container = document.getElementById('tg-shortcuts-grid');
+      container.innerHTML = list.length
+        ? list.map(sc => `
+            <div class="glass-pill rounded-2xl p-4 flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <a href="${escapeAttr(sc.url)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white hover:text-sky-200 truncate">${escapeHtml(sc.name)} ↗</a>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="openTelegramShortcutModal('${sc.id}')" class="w-6 h-6 rounded-lg hover:bg-white/20 text-white/75 hover:text-white text-[11px]" title="Edit">✎</button>
+                  <button onclick="deleteTelegramShortcut('${sc.id}')" class="w-6 h-6 rounded-lg hover:bg-red-500/40 text-white/75 hover:text-red-100 text-xs" title="Hapus">×</button>
+                </div>
+              </div>
+              <span class="text-[11px] text-white/60 truncate">${escapeHtml(sc.url)}</span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-white/55 italic col-span-2 py-6 text-center">Belum ada pintasan grup/channel Telegram.</p>`;
+    }
+
+    function openTelegramShortcutModal(editId = '') {
+      const titleEl = document.getElementById('modal-tg-title');
+      const idInput = document.getElementById('tg-edit-id');
+      const nameInput = document.getElementById('tg-sc-name');
+      const urlInput = document.getElementById('tg-sc-url');
+      if (editId) {
+        const sc = state.telegramShortcuts.find(s => s.id === editId);
+        if (!sc) return;
+        titleEl.textContent = 'Edit Pintasan Telegram';
+        idInput.value = sc.id;
+        nameInput.value = sc.name;
+        urlInput.value = sc.url;
+      } else {
+        titleEl.textContent = 'Tambah Pintasan Telegram';
+        idInput.value = '';
+        nameInput.value = '';
+        urlInput.value = '';
+      }
+      openModal('modal-tg-shortcut');
+    }
+
+    function saveTelegramShortcut(e) {
+      e.preventDefault();
+      const editId = document.getElementById('tg-edit-id').value;
+      const name = document.getElementById('tg-sc-name').value.trim();
+      const url = document.getElementById('tg-sc-url').value.trim();
+      if (!name || !url) return;
+      if (editId) {
+        const sc = state.telegramShortcuts.find(s => s.id === editId);
+        if (sc) { sc.name = name; sc.url = url; }
+      } else {
+        state.telegramShortcuts.push({ id: 'tg' + Date.now(), name, url });
+      }
+      saveState();
+      renderTelegramShortcuts();
+      closeModal('modal-tg-shortcut');
+      showToast('Pintasan Telegram disimpan');
+    }
+
+    function deleteTelegramShortcut(id) {
+      state.telegramShortcuts = state.telegramShortcuts.filter(s => s.id !== id);
+      saveState();
+      renderTelegramShortcuts();
     }
 
     /* Modals */
@@ -1470,10 +1456,9 @@
 
     function openAddTaskModal(category = 'today', dateLabel = '') {
       const titleInput = document.getElementById('modal-task-title');
-      const deadlineInput = document.getElementById('modal-task-deadline');
       document.getElementById('modal-task-category').value = category;
       titleInput.value = dateLabel ? `[${dateLabel}] ` : '';
-      deadlineInput.value = '';
+      document.getElementById('modal-task-deadline').value = '';
       openModal('modal-task');
       setTimeout(() => titleInput.focus(), 50);
     }
@@ -1492,6 +1477,9 @@
 
     function openSettingsModal(focusSection = '') {
       document.getElementById('set-name').value = state.name || '';
+      document.getElementById('set-weather-city').value = state.weather.city || 'Jakarta';
+      document.getElementById('set-weather-lat').value = state.weather.lat ?? -6.2088;
+      document.getElementById('set-weather-lon').value = state.weather.lon ?? 106.8456;
       setBgTypeUI(state.bgType || 'image');
       document.getElementById('set-bg-url').value = state.bgUrl?.startsWith('blob:') ? '' : (state.bgUrl || '');
       document.getElementById('set-glass-blur').value = state.glassBlur ?? 24;
@@ -1499,18 +1487,12 @@
       document.getElementById('set-bg-overlay').value = state.bgOverlay ?? 38;
       document.getElementById('label-overlay-val').textContent = `${state.bgOverlay ?? 38}%`;
       document.getElementById('set-youtube').value = state.youtubeUrl || '';
-      document.getElementById('set-auto-fullscreen').checked = !!state.autoFullscreen;
-
       openModal('modal-settings');
-      if (focusSection === 'youtube') {
+
+      if (focusSection) {
         setTimeout(() => {
-          const el = document.getElementById('set-youtube');
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.focus();
-        }, 80);
-      } else if (focusSection === 'background') {
-        setTimeout(() => {
-          document.getElementById('section-background').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const target = document.getElementById(`section-${focusSection}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 80);
       }
     }
@@ -1518,9 +1500,13 @@
     function saveSettings(e) {
       e.preventDefault();
       state.name = document.getElementById('set-name').value.trim() || 'Name';
+      state.weather = {
+        city: document.getElementById('set-weather-city').value.trim() || 'Jakarta',
+        lat: Number(document.getElementById('set-weather-lat').value) || -6.2088,
+        lon: Number(document.getElementById('set-weather-lon').value) || 106.8456
+      };
       state.glassBlur = Number(document.getElementById('set-glass-blur').value);
       state.bgOverlay = Number(document.getElementById('set-bg-overlay').value);
-      state.autoFullscreen = document.getElementById('set-auto-fullscreen').checked;
       const urlVal = document.getElementById('set-bg-url').value.trim();
       if (urlVal) {
         state.bgType = pendingBgType;
@@ -1530,6 +1516,7 @@
 
       renderBackground();
       renderProfile();
+      fetchWeather(false);
       saveState();
       closeModal('modal-settings');
       showToast('Pengaturan berhasil disimpan');
@@ -1539,125 +1526,11 @@
       localStorage.removeItem(STORAGE_KEY);
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       renderAll();
+      fetchWeather(false);
       closeModal('modal-settings');
       showToast('Dashboard dikembalikan ke default');
     }
 
-    /* Sidebar Navigation Focus Helpers */
-    function highlightCard(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.classList.add('focus-ring-anim');
-      setTimeout(() => el.classList.remove('focus-ring-anim'), 1100);
-    }
-
-    function switchNav(tab) {
-      document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
-      const activeBtn = document.getElementById(`nav-${tab}`);
-      if (activeBtn) activeBtn.classList.add('active');
-
-      const dashboardView = document.getElementById('view-dashboard');
-      const telegramView = document.getElementById('view-telegram');
-
-      if (tab === 'telegram') {
-        dashboardView.classList.add('hidden');
-        telegramView.classList.remove('hidden');
-        renderTelegramView();
-      } else {
-        telegramView.classList.add('hidden');
-        dashboardView.classList.remove('hidden');
-        if (tab === 'schedules') {
-          highlightCard('card-all-schedules');
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-    }
-
-    /* Telegram Hub Logic */
-    function openTelegramPopup() {
-      window.open('https://web.telegram.org/k/', 'TelegramWeb', 'width=960,height=720,resizable=yes,scrollbars=yes');
-    }
-
-    function renderTelegramView() {
-      document.getElementById('tg-bot-token').value = state.telegram.botToken || '';
-      document.getElementById('tg-chat-id').value = state.telegram.chatId || '';
-      const list = state.telegram.shortcuts || [];
-      const container = document.getElementById('tg-shortcuts-list');
-      container.innerHTML = list.length
-        ? list.map(sc => `
-            <div class="group glass-pill rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-              <a href="${escapeAttr(sc.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-white hover:text-sky-200 truncate flex-1">${escapeHtml(sc.name)} ↗</a>
-              <button onclick="deleteTelegramShortcut('${sc.id}')" class="opacity-0 group-hover:opacity-100 text-xs text-red-200 hover:text-red-100">×</button>
-            </div>
-          `).join('')
-        : `<p class="text-xs text-white/50 italic">Belum ada pintasan channel/grup.</p>`;
-    }
-
-    function addTelegramShortcut(e) {
-      e.preventDefault();
-      const name = document.getElementById('tg-sc-name').value.trim();
-      const url = document.getElementById('tg-sc-url').value.trim();
-      if (!name || !url) return;
-      state.telegram.shortcuts.push({ id: 'tg' + Date.now(), name, url });
-      document.getElementById('tg-sc-name').value = '';
-      document.getElementById('tg-sc-url').value = '';
-      saveState();
-      renderTelegramView();
-      showToast('Pintasan Telegram ditambahkan');
-    }
-
-    function deleteTelegramShortcut(id) {
-      state.telegram.shortcuts = state.telegram.shortcuts.filter(s => s.id !== id);
-      saveState();
-      renderTelegramView();
-    }
-
-    function saveTelegramBotConfig() {
-      state.telegram.botToken = document.getElementById('tg-bot-token').value.trim();
-      state.telegram.chatId = document.getElementById('tg-chat-id').value.trim();
-      saveState();
-      showToast('Kredensial Telegram Bot disimpan');
-    }
-
-    async function sendTelegramBotMessage(e) {
-      e.preventDefault();
-      const token = document.getElementById('tg-bot-token').value.trim();
-      const chatId = document.getElementById('tg-chat-id').value.trim();
-      const text = document.getElementById('tg-message-text').value.trim();
-      const statusEl = document.getElementById('tg-send-status');
-
-      if (!token || !chatId) {
-        statusEl.textContent = 'Isi Bot Token & Chat ID terlebih dahulu.';
-        return;
-      }
-
-      state.telegram.botToken = token;
-      state.telegram.chatId = chatId;
-      saveState();
-
-      statusEl.textContent = 'Mengirim pesan...';
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: chatId, text })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          document.getElementById('tg-message-text').value = '';
-          statusEl.textContent = 'Pesan terkirim ke Telegram!';
-          showToast('Pesan Telegram terkirim');
-        } else {
-          statusEl.textContent = `Gagal: ${data.description || 'Cek token/chat ID'}`;
-        }
-      } catch {
-        statusEl.textContent = 'Gagal terhubung ke Telegram Bot API.';
-      }
-    }
-
-    /* Escape helpers */
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -1683,20 +1556,13 @@
     updateClock();
     setInterval(updateClock, 1000);
     renderAll();
-    setupAutoFullscreen();
+    fetchWeather(false);
+    setInterval(() => fetchWeather(false), 10 * 60 * 1000);
 
-    // Real-time weather fetch on load + every 10 minutes
-    fetchRealtimeWeather(false);
-    setInterval(() => fetchRealtimeWeather(false), 10 * 60 * 1000);
-
-    // Close modals when clicking backdrop
-    ['modal-shortcut', 'modal-task', 'modal-settings', 'modal-regional-links'].forEach(id => {
+    // Close modals on backdrop click
+    ['modal-shortcut', 'modal-task', 'modal-settings', 'modal-regional-links', 'modal-tg-shortcut'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('click', (e) => {
-          if (e.target === el) closeModal(id);
-        });
-      }
+      if (el) el.addEventListener('click', (e) => { if (e.target === el) closeModal(id); });
     });
   </script>
 </body>
