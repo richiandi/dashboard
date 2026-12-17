@@ -368,38 +368,38 @@
               </div>
 
               <div class="flex flex-col gap-4">
-                <!-- Quick App Icons: Gemini, Google, Gmail -->
-                <div class="flex items-center gap-3">
-                  <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="glass-icon-btn w-12 h-12 rounded-2xl flex items-center justify-center" title="Gemini">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                      <defs>
-                        <linearGradient id="geminiGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                          <stop stop-color="#38bdf8"/>
-                          <stop offset="0.5" stop-color="#818cf8"/>
-                          <stop offset="1" stop-color="#f97316"/>
-                        </linearGradient>
-                      </defs>
-                      <path d="M12 2C12 7.52 16.48 12 22 12C16.48 12 12 16.48 12 22C12 16.48 7.52 12 2 12C7.52 12 12 7.52 12 2Z" fill="url(#geminiGrad)"/>
-                    </svg>
-                  </a>
-                  <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="glass-icon-btn w-12 h-12 rounded-2xl flex items-center justify-center" title="Google">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24">
-                      <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.05 3l3.3 2.55c1.92-1.77 3.03-4.38 3.03-7.45 0-.72-.06-1.4-.18-2.06H12z"/>
-                      <path fill="#34A853" d="M5.27 14.28l-.75.57-2.63 2.05C3.53 20.15 7.45 22.4 12 22.4c3.05 0 5.6-1 7.47-2.75l-3.3-2.55c-1 .67-2.28 1.07-4.17 1.07-3.2 0-5.92-2.16-6.9-5.08z"/>
-                      <path fill="#4A90E2" d="M1.89 7.1A10.35 10.35 0 00.8 12c0 1.75.42 3.4 1.09 4.9l3.38-2.62a6.12 6.12 0 01-.32-2.28c0-.8.12-1.58.32-2.28L1.89 7.1z"/>
-                      <path fill="#FBBC05" d="M12 5.83c1.66 0 3.15.57 4.32 1.7l3.24-3.24C17.6 2.46 15.05 1.4 12 1.4c-4.55 0-8.47 2.25-10.11 5.7l3.38 2.62C6.25 7.99 8.8 5.83 12 5.83z"/>
-                    </svg>
-                  </a>
-                  <a href="https://mail.google.com" target="_blank" rel="noopener noreferrer" class="glass-icon-btn w-12 h-12 rounded-2xl flex items-center justify-center" title="Gmail">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                      <path d="M4 6.5L12 12.5L20 6.5" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                      <rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.8"/>
-                    </svg>
-                  </a>
-                </div>
+                <a href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener noreferrer" class="glass-pill inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-white/95 hover:text-white w-fit" title="Buka jadwal hari ini di Google Calendar">
+                  <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2.5"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  Google Calendar
+                </a>
+              </div>
 
-                <!-- Custom Quick Shortcut Pills -->
-                <div id="shortcuts-bar" class="flex flex-wrap items-center gap-2"></div>
+              <!-- Interactive Monthly Calendar / Optional Google Calendar Embed -->
+              <div class="flex flex-col justify-between bg-white/10 border border-white/20 rounded-2xl p-3.5 shadow-inner">
+                <div class="flex items-center justify-between mb-2.5">
+                  <h2 id="calendar-month-year" class="text-sm font-semibold text-white">Desember 2026</h2>
+                  <div class="flex items-center gap-1">
+                    <button id="btn-toggle-gcal-embed" type="button" onclick="toggleCalendarMode()" class="hidden px-2 py-0.5 rounded-lg bg-sky-500/30 hover:bg-sky-500/50 border border-sky-300/40 text-[10px] font-medium text-sky-100 transition" title="Ganti tampilan Kalender">GCal</button>
+                    <button onclick="changeCalendarMonth(-1)" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center text-white/85 hover:text-white transition" title="Bulan sebelumnya">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button onclick="changeCalendarMonth(1)" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center text-white/85 hover:text-white transition" title="Bulan berikutnya">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div id="calendar-builtin-wrap">
+                  <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-white/60 mb-1">
+                    <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                  </div>
+                  <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+                </div>
+                <div id="calendar-gcal-embed-wrap" class="hidden w-full h-[210px] rounded-xl overflow-hidden border border-white/20 bg-white/95">
+                  <iframe id="gcal-embed-iframe" src="" class="w-full h-full" frameborder="0" scrolling="no" title="Google Calendar Embed"></iframe>
+                </div>
               </div>
             </section>
 
@@ -834,6 +834,13 @@
           <input id="set-youtube" type="text" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
         </div>
 
+        <!-- Optional Google Calendar Embed URL -->
+        <div id="section-gcal" class="border-t border-white/15 pt-4">
+          <label class="text-xs font-semibold uppercase tracking-wider text-orange-200 mb-1.5 block">Google Calendar Embed URL (Opsional)</label>
+          <input id="set-gcal-embed" type="text" placeholder="https://calendar.google.com/calendar/embed?src=..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          <p class="text-[10px] text-white/60 mt-1">Jika diisi, tombol <strong>GCal</strong> akan muncul di kartu kalender untuk beralih ke embed Google Calendar.</p>
+        </div>
+
         <!-- Footer Actions -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/15">
           <button type="button" onclick="resetDashboardData()" class="px-3.5 py-2 rounded-xl text-xs text-red-200 hover:bg-red-500/25 border border-red-300/30 transition">Reset Default</button>
@@ -864,6 +871,7 @@
         lon: 106.8456
       },
       youtubeUrl: 'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0',
+      gcalEmbedUrl: '',
       regionalLinksByRegion: {
         reg1: {
           sheets: 'https://docs.google.com/spreadsheets',
@@ -915,24 +923,63 @@
     let calViewDate = new Date();
     let pendingBgType = state.bgType;
     let currentObjectUrl = null;
+    let showGcalEmbed = false;
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return {
-          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
-          ...parsed,
-          weather: { ...DEFAULT_STATE.weather, ...(parsed.weather || {}) },
-          regionalLinksByRegion: {
-            reg1: { ...DEFAULT_STATE.regionalLinksByRegion.reg1, ...(parsed.regionalLinksByRegion?.reg1 || {}) },
-            reg2: { ...DEFAULT_STATE.regionalLinksByRegion.reg2, ...(parsed.regionalLinksByRegion?.reg2 || {}) },
-            reg3: { ...DEFAULT_STATE.regionalLinksByRegion.reg3, ...(parsed.regionalLinksByRegion?.reg3 || {}) }
-          }
-        };
-      } catch {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    function getTodayDateString() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Jakarta',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === 'year')?.value;
+      const m = parts.find(p => p.type === 'month')?.value;
+      const d = parts.find(p => p.type === 'day')?.value;
+      return `${y}-${m}-${d}`;
+    }
+
+    function toGCalDateTime(dateObj) {
+      return dateObj.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    }
+
+    function buildGoogleCalendarUrl(task) {
+      const meta = CATEGORY_META[task.category] || CATEGORY_META.today;
+      const text = encodeURIComponent(task.text);
+      const details = encodeURIComponent(`Kategori: ${meta.label} — Spatial Glass Dashboard`);
+      let start = task.deadline ? new Date(task.deadline) : new Date();
+      if (isNaN(start.getTime())) start = new Date();
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+      const dates = `${toGCalDateTime(start)}/${toGCalDateTime(end)}`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dates}&details=${details}`;
+    }
+
+    function toggleCalendarMode() {
+      if (!state.gcalEmbedUrl) return;
+      showGcalEmbed = !showGcalEmbed;
+      renderCalendarMode();
+    }
+
+    function renderCalendarMode() {
+      const toggleBtn = document.getElementById('btn-toggle-gcal-embed');
+      const builtinWrap = document.getElementById('calendar-builtin-wrap');
+      const embedWrap = document.getElementById('calendar-gcal-embed-wrap');
+      const iframe = document.getElementById('gcal-embed-iframe');
+
+      if (state.gcalEmbedUrl) {
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.textContent = showGcalEmbed ? 'Kalender' : 'GCal';
+      } else {
+        toggleBtn.classList.add('hidden');
+        showGcalEmbed = false;
+      }
+
+      if (showGcalEmbed && state.gcalEmbedUrl) {
+        builtinWrap.classList.add('hidden');
+        embedWrap.classList.remove('hidden');
+        if (iframe.src !== state.gcalEmbedUrl) iframe.src = state.gcalEmbedUrl;
+      } else {
+        embedWrap.classList.add('hidden');
+        builtinWrap.classList.remove('hidden');
       }
     }
 
@@ -1241,6 +1288,7 @@
     function taskItemHtml(task, showBadge = false) {
       const meta = CATEGORY_META[task.category] || CATEGORY_META.today;
       const deadlineHtml = formatDeadlineBadge(task.deadline, task.done);
+      const gcalUrl = buildGoogleCalendarUrl(task);
       return `
         <div class="group glass-pill rounded-2xl px-3 py-1.5 flex items-center justify-between gap-2">
           <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
@@ -1250,19 +1298,32 @@
               ${(deadlineHtml || showBadge) ? `<div class="flex flex-wrap items-center gap-1">${deadlineHtml}${showBadge ? `<span class="text-[9px] font-medium px-1.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.label}</span>` : ''}</div>` : ''}
             </div>
           </label>
-          <button onclick="deleteTask('${task.id}')" class="opacity-0 group-hover:opacity-100 w-5 h-5 rounded-full hover:bg-red-500/40 text-white/70 hover:text-red-100 flex items-center justify-center text-xs transition shrink-0" title="Hapus">×</button>
+          <div class="flex items-center gap-1 shrink-0">
+            <a href="${escapeAttr(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="opacity-80 group-hover:opacity-100 px-1.5 py-0.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/50 border border-sky-300/35 text-[9px] font-semibold text-sky-100 transition whitespace-nowrap" title="Tambahkan ke Google Calendar">+ GCal</a>
+            <button onclick="deleteTask('${task.id}')" class="opacity-0 group-hover:opacity-100 w-5 h-5 rounded-full hover:bg-red-500/40 text-white/70 hover:text-red-100 flex items-center justify-center text-xs transition shrink-0" title="Hapus">×</button>
+          </div>
         </div>
       `;
     }
 
     function renderTasks() {
-      const groups = {
-        today: 'schedule-today-list',
+      const todayStr = getTodayDateString();
+
+      // Schedule Today: automatically includes tasks categorized as 'today' OR whose deadline date matches today (Asia/Jakarta)
+      const todayList = state.tasks.filter(t => {
+        if (t.deadline && t.deadline.slice(0, 10) === todayStr) return true;
+        return t.category === 'today';
+      });
+      document.getElementById('schedule-today-list').innerHTML = todayList.length
+        ? todayList.map(t => taskItemHtml(t, t.category !== 'today')).join('')
+        : `<p class="text-[11px] text-white/50 italic py-2 px-1">Belum ada jadwal hari ini.</p>`;
+
+      const regGroups = {
         reg1: 'schedule-reg1-list',
         reg2: 'schedule-reg2-list',
         reg3: 'schedule-reg3-list'
       };
-      Object.entries(groups).forEach(([cat, elId]) => {
+      Object.entries(regGroups).forEach(([cat, elId]) => {
         const list = state.tasks.filter(t => t.category === cat);
         document.getElementById(elId).innerHTML = list.length
           ? list.map(t => taskItemHtml(t, false)).join('')
@@ -1274,43 +1335,11 @@
       document.getElementById('all-schedule-list').innerHTML = filtered.length
         ? filtered.map(t => taskItemHtml(t, true)).join('')
         : `<p class="text-xs text-white/50 italic py-4 text-center">Tidak ada jadwal di kategori ini.</p>`;
-    }
 
-    function toggleTask(id) {
-      const t = state.tasks.find(item => item.id === id);
-      if (t) { t.done = !t.done; saveState(); renderTasks(); }
+      // Keep Calendar dot markers strictly in sync on every task change
+      renderCalendar();
     }
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(item => item.id !== id);
-      saveState();
-      renderTasks();
-    }
-    function handleQuickAddTask(e) {
-      e.preventDefault();
-      const input = document.getElementById('quick-task-input');
-      const deadlineInput = document.getElementById('quick-task-deadline');
-      const cat = document.getElementById('quick-task-category').value;
-      const text = input.value.trim();
-      if (!text) return;
-      state.tasks.unshift({ id: 't' + Date.now(), text, category: cat, deadline: deadlineInput.value || '', done: false });
-      input.value = '';
-      deadlineInput.value = '';
-      saveState();
-      renderTasks();
-      showToast('Jadwal berhasil ditambahkan');
-    }
-
-    function setFilter(cat) {
-      currentFilter = cat;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.className = btn.dataset.filter === cat
-          ? 'filter-btn active px-2.5 py-1 rounded-full bg-orange-500 text-white font-medium shrink-0'
-          : 'filter-btn px-2.5 py-1 rounded-full glass-pill text-white/85 shrink-0';
-      });
-      renderTasks();
-    }
-
-    /* Interactive Calendar */
+    /* Interactive Calendar with Inline Task Dot Markers */
     function renderCalendar() {
       const year = calViewDate.getFullYear();
       const month = calViewDate.getMonth();
@@ -1321,34 +1350,25 @@
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
+      const markedDays = new Set();
+      state.tasks.forEach(t => {
+        if (!t.deadline) return;
+        const dStr = t.deadline.slice(0, 10);
+        const [y, m, d] = dStr.split('-').map(Number);
+        if (y === year && m === month + 1) markedDays.add(d);
+      });
+
       let html = '';
       for (let i = 0; i < firstDay; i++) html += `<span class="h-7"></span>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
-        html += `<button onclick="openAddTaskModal('today', '${d} ${monthName}')" class="h-7 w-7 mx-auto rounded-lg flex items-center justify-center text-[11px] font-medium transition ${isToday ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white font-bold shadow-[0_0_12px_rgba(249,115,22,0.7)]' : 'text-white/90 hover:bg-white/20 hover:text-white'}">${d}</button>`;
+        const hasTask = markedDays.has(d);
+        const isoDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        html += `<button onclick="openAddTaskModal('today', '${isoDate}')" class="relative h-7 w-7 mx-auto rounded-lg flex items-center justify-center text-[11px] font-medium transition ${isToday ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white font-bold shadow-[0_0_12px_rgba(249,115,22,0.7)]' : 'text-white/90 hover:bg-white/20 hover:text-white'}" title="${hasTask ? 'Ada jadwal pada tanggal ini — klik untuk tambah' : 'Klik untuk tambah jadwal'}">${d}${hasTask ? `<span class="absolute bottom-0.5 w-1 h-1 rounded-full ${isToday ? 'bg-white' : 'bg-orange-300'}"></span>` : ''}</button>`;
       }
       document.getElementById('calendar-grid').innerHTML = html;
+      renderCalendarMode();
     }
-
-    function changeCalendarMonth(delta) {
-      calViewDate.setMonth(calViewDate.getMonth() + delta);
-      renderCalendar();
-    }
-
-    /* SPA View Switcher */
-    function switchView(view) {
-      const dash = document.getElementById('view-dashboard');
-      const tg = document.getElementById('view-telegram');
-      document.getElementById('nav-home').classList.toggle('active', view === 'dashboard');
-      document.getElementById('nav-telegram').classList.toggle('active', view === 'telegram');
-      if (view === 'telegram') {
-        dash.classList.add('hidden');
-        tg.classList.remove('hidden');
-        renderTelegramShortcuts();
-      } else {
-        tg.classList.add('hidden');
-        dash.classList.remove('hidden');
-      }
     }
 
     /* Telegram Hub Logic (Pure Client-Side Links) */
@@ -1447,18 +1467,18 @@
       renderShortcuts();
       closeModal('modal-shortcut');
       showToast('Shortcut ditambahkan');
-    }
-    function deleteShortcut(id) {
-      state.shortcuts = state.shortcuts.filter(s => s.id !== id);
-      saveState();
-      renderShortcuts();
-    }
-
-    function openAddTaskModal(category = 'today', dateLabel = '') {
+    function openAddTaskModal(category = 'today', isoDate = '') {
       const titleInput = document.getElementById('modal-task-title');
+      const deadlineInput = document.getElementById('modal-task-deadline');
       document.getElementById('modal-task-category').value = category;
-      titleInput.value = dateLabel ? `[${dateLabel}] ` : '';
-      document.getElementById('modal-task-deadline').value = '';
+      titleInput.value = '';
+      if (isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+        deadlineInput.value = `${isoDate}T09:00`;
+      } else if (category === 'today') {
+        deadlineInput.value = `${getTodayDateString()}T09:00`;
+      } else {
+        deadlineInput.value = '';
+      }
       openModal('modal-task');
       setTimeout(() => titleInput.focus(), 50);
     }
@@ -1487,6 +1507,7 @@
       document.getElementById('set-bg-overlay').value = state.bgOverlay ?? 38;
       document.getElementById('label-overlay-val').textContent = `${state.bgOverlay ?? 38}%`;
       document.getElementById('set-youtube').value = state.youtubeUrl || '';
+      document.getElementById('set-gcal-embed').value = state.gcalEmbedUrl || '';
       openModal('modal-settings');
 
       if (focusSection) {
@@ -1513,9 +1534,11 @@
         state.bgUrl = urlVal;
       }
       state.youtubeUrl = toYoutubeEmbedUrl(document.getElementById('set-youtube').value);
+      state.gcalEmbedUrl = document.getElementById('set-gcal-embed').value.trim();
 
       renderBackground();
       renderProfile();
+      renderCalendarMode();
       fetchWeather(false);
       saveState();
       closeModal('modal-settings');
