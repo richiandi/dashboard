@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spatial Glass Home Dashboard</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -20,9 +21,9 @@
           },
           colors: {
             accent: {
-              DEFAULT: '#f97316',
-              light: '#fb923c',
-              glow: 'rgba(249, 115, 22, 0.35)',
+              DEFAULT: '#00e5ff',
+              light: '#38bdf8',
+              glow: 'rgba(0, 229, 255, 0.45)',
             }
           }
         }
@@ -40,102 +41,79 @@
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
+      padding: 0;
       font-family: 'Inter', sans-serif;
-      color: #ffffff;
-      background-color: #141210;
+      color: #f8fafc;
+      min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
+      background-color: #0b1120;
     }
 
-    /* Full-Screen Background Media Layer (Photo & Video) */
-    .bg-media-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 15% 20%, #3a2d24 0%, #1c1815 55%, #0e0d0c 100%);
-    }
-
-    .bg-media-layer img,
-    .bg-media-layer video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: opacity 0.5s ease;
-    }
-
-    /* Dark Adjustable Overlay for Readability */
-    .bg-overlay-layer {
+    /* Fixed Background Layer (Image or Video) */
+    #bg-media-container {
       position: fixed;
       inset: 0;
       z-index: -2;
-      background: linear-gradient(
-        135deg,
-        rgba(15, 13, 12, var(--bg-overlay)) 0%,
-        rgba(24, 20, 17, calc(var(--bg-overlay) * 0.85)) 50%,
-        rgba(12, 11, 10, var(--bg-overlay)) 100%
-      );
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0f2942 0%, #0b1120 60%, #060913 100%);
+    }
+
+    #bg-image, #bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #bg-overlay-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(6, 12, 24, var(--bg-overlay));
       pointer-events: none;
       transition: background 0.2s ease;
     }
 
-    /* Spatial Frosted Glassmorphism Panels (visionOS Style) */
+    /* Spatial Frosted Glass Panels */
     .glass-panel {
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(32, 30, 28, 0.36) 100%
-      );
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(15, 23, 42, 0.28));
       backdrop-filter: blur(var(--glass-blur)) saturate(145%);
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .glass-panel:hover {
-      border-color: rgba(255, 255, 255, 0.38);
+        0 18px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      border-radius: 1.5rem;
     }
 
     .glass-pill {
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(14px) saturate(130%);
-      -webkit-backdrop-filter: blur(14px) saturate(130%);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       transition: all 0.2s ease;
     }
 
     .glass-pill:hover {
       background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(0, 229, 255, 0.65);
     }
 
     .glass-icon-btn {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(14px) saturate(130%);
-      -webkit-backdrop-filter: blur(14px) saturate(130%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       transition: all 0.2s ease;
     }
 
     .glass-icon-btn:hover {
       background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(251, 146, 60, 0.65);
+      border-color: rgba(0, 229, 255, 0.75);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .sidebar-btn {
@@ -143,32 +121,30 @@
     }
 
     .sidebar-btn.active {
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.92), rgba(251, 146, 60, 0.85));
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.92), rgba(56, 189, 248, 0.85));
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
-    .sidebar-btn:not(.active):hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-
-    /* Dark Frosted Glass Inputs for High Contrast & Readability */
+    /* Dark Frosted Inputs (High Contrast for White Text) */
     .glass-input {
-      background: rgba(15, 23, 42, 0.55) !important;
-      border: 1px solid rgba(255, 255, 255, 0.24) !important;
-      color: #ffffff !important;
+      background: rgba(15, 23, 42, 0.62) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      color: #f8fafc !important;
       color-scheme: dark;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: all 0.2s ease;
     }
+
     .glass-input::placeholder {
-      color: rgba(255, 255, 255, 0.62) !important;
+      color: rgba(203, 213, 225, 0.65) !important;
     }
+
     .glass-input:focus {
       outline: none;
-      background: rgba(15, 23, 42, 0.78) !important;
-      border-color: rgba(251, 146, 60, 0.85) !important;
+      background: rgba(15, 23, 42, 0.82) !important;
+      border-color: rgba(0, 229, 255, 0.9) !important;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
     }
 
     /* Custom Scrollbar */
@@ -176,15 +152,18 @@
       width: 5px;
       height: 5px;
     }
+
     .custom-scroll::-webkit-scrollbar-track {
       background: transparent;
     }
+
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
     }
+
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(249, 115, 22, 0.7);
+      background: rgba(0, 229, 255, 0.8);
     }
 
     /* Custom Checkbox */
@@ -193,580 +172,447 @@
       -webkit-appearance: none;
       width: 16px;
       height: 16px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.5);
-      background: rgba(255, 255, 255, 0.08);
+      border-radius: 5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(15, 23, 42, 0.55);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      display: grid;
-      place-content: center;
       transition: all 0.18s ease;
     }
+
     .task-check:checked {
-      background: #f97316;
-      border-color: #fed7aa;
+      background: #00e5ff;
+      border-color: #a5f3fc;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
     }
+
     .task-check:checked::after {
       content: "";
       width: 5px;
       height: 8px;
-      border: solid #fff;
-      border-width: 0 1.8px 1.8px 0;
+      border: solid #0f172a;
+      border-width: 0 2px 2px 0;
       transform: rotate(45deg) translate(-0.5px, -0.5px);
     }
 
-    /* Range Slider Styling */
+    /* Glass Range Slider */
     input[type="range"].glass-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.22);
       outline: none;
     }
+
     input[type="range"].glass-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #fb923c;
+      background: #00e5ff;
       border: 2px solid #ffffff;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.7);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-orange-500/40 selection:text-white">
+<body class="antialiased selection:bg-cyan-400/40 selection:text-white">
 
-  <!-- Full-Screen Photo / Moving Video Background -->
-  <div class="bg-media-layer" aria-hidden="true">
-    <img id="bg-image" src="" alt="" class="hidden" />
-    <video id="bg-video" class="hidden" autoplay loop muted playsinline></video>
+  <!-- Background Photo / Video Layer -->
+  <div id="bg-media-container">
+    <img id="bg-image" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80" alt="Background" onerror="this.style.opacity='0'" />
+    <video id="bg-video" autoplay loop muted playsinline class="hidden"></video>
   </div>
-  <div class="bg-overlay-layer" aria-hidden="true"></div>
+  <div id="bg-overlay-layer"></div>
 
-  <!-- Main App Container -->
-  <div class="min-h-screen w-full p-3 sm:p-5 lg:p-6 flex flex-col lg:flex-row gap-4 lg:gap-5 max-w-[1600px] mx-auto">
+  <!-- Main App Shell -->
+  <div class="relative min-h-screen w-full p-3 sm:p-4 lg:p-5 flex flex-col lg:flex-row gap-4 max-w-[1680px] mx-auto">
 
-    <!-- Floating Left Slim Glass Sidebar -->
-    <aside class="glass-panel flex lg:flex-col items-center justify-between px-4 py-3 lg:px-3 lg:py-6 lg:w-[76px] shrink-0">
+    <!-- Floating Glass Sidebar -->
+    <aside class="glass-panel p-2.5 lg:py-5 lg:px-2.5 flex flex-row lg:flex-col items-center justify-between lg:justify-start gap-2 shrink-0 w-full lg:w-[68px]">
       <!-- Brand Glow Dot -->
-      <div class="hidden lg:flex items-center justify-center w-10 h-10 rounded-2xl bg-white/10 border border-white/25 mb-5" title="Spatial Glass Dashboard">
-        <span class="w-3 h-3 rounded-full bg-orange-400 shadow-[0_0_14px_rgba(251,146,60,0.95)]"></span>
+      <div class="hidden lg:flex items-center justify-center w-10 h-10 rounded-2xl bg-white/10 border border-white/25 mb-4" title="Spatial Glass Dashboard">
+        <span class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_16px_rgba(0,229,255,0.95)]"></span>
       </div>
 
       <!-- Navigation Icons -->
-      <nav class="flex lg:flex-col items-center gap-2.5 sm:gap-4" aria-label="Navigasi Utama">
-        <!-- Home / Dashboard -->
-        <button id="nav-home" class="sidebar-btn active w-11 h-11 rounded-2xl flex items-center justify-center text-white/85" title="Home Dashboard" onclick="switchView('dashboard')">
+      <nav class="flex flex-row lg:flex-col items-center gap-2">
+        <button id="nav-home" onclick="switchView('home')" class="sidebar-btn active w-11 h-11 rounded-2xl flex items-center justify-center" title="Dashboard Utama">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4.5v-5.5h3V21H18a1 1 0 001-1V9.5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
           </svg>
         </button>
 
-        <!-- Telegram Hub SPA View -->
-        <button id="nav-telegram" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80" title="Telegram Hub" onclick="switchView('telegram')">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        <button onclick="openSettingsModal('background')" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80 hover:text-cyan-300" title="Ganti Background (Foto / Video)">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </button>
 
-        <!-- Background / Gallery Switcher -->
-        <button id="nav-bg" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80" title="Ganti Background (Foto / Video)" onclick="openSettingsModal('background')">
+        <button onclick="toggleFullscreen()" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80 hover:text-cyan-300" title="Toggle Layar Penuh">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="4" width="18" height="16" rx="3"/>
-            <circle cx="8.5" cy="9.5" r="1.5"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-4.5-4.5L9 18"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
           </svg>
         </button>
       </nav>
 
       <!-- Bottom Settings Gear -->
       <div class="flex lg:flex-col items-center gap-2 mt-0 lg:mt-auto">
-        <button id="btn-open-settings" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80 hover:text-orange-200" title="Pengaturan Dashboard" onclick="openSettingsModal()">
+        <button id="btn-open-settings" class="sidebar-btn w-11 h-11 rounded-2xl flex items-center justify-center text-white/80 hover:text-cyan-300" title="Pengaturan Dashboard" onclick="openSettingsModal()">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </button>
       </div>
     </aside>
 
-    <!-- Main Workspace Wrapper -->
-    <div class="flex-1 flex flex-col gap-4 lg:gap-5 min-w-0">
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col gap-4 min-w-0">
 
-      <!-- Top Header Bar -->
-      <header class="glass-panel px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <!-- Left: Real-time Weather (Open-Meteo, configurable city/coords, no IP/GPS prompt) -->
+      <!-- Top Header Bar (Weather & Clock) -->
+      <header class="glass-panel px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Weather Pills (Open-Meteo Real-time) -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs sm:text-sm">
           <div class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5" title="Suhu saat ini (Open-Meteo)">
-            <svg class="w-4 h-4 text-orange-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V5a2 2 0 10-4 0v9.76a4 4 0 104 0z"/>
+            <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z" />
             </svg>
-            <span id="weather-temp" class="font-semibold">--°C</span>
+            <span id="weather-temp" class="font-semibold text-white">--°C</span>
           </div>
 
-          <div class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5" title="Kelembapan udara saat ini">
+          <div class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5" title="Kelembaban saat ini">
             <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3s-6 6.5-6 11a6 6 0 0012 0c0-4.5-6-11-6-11z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
             </svg>
-            <span id="weather-humidity" class="font-semibold">--%</span>
+            <span id="weather-hum" class="font-medium text-white">--%</span>
           </div>
 
-          <button onclick="openSettingsModal('weather')" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:border-orange-300/60" title="Klik untuk ubah kota/koordinat cuaca">
-            <svg class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
-              <circle cx="12" cy="11" r="2.2"/>
+          <button onclick="openSettingsModal('weather')" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:border-cyan-300/70" title="Klik untuk ubah kota/koordinat cuaca">
+            <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span id="weather-location" class="font-medium max-w-[150px] truncate">Jakarta</span>
+            <span id="weather-city" class="text-white/90">Jakarta</span>
           </button>
 
-          <button id="btn-refresh-weather" onclick="fetchWeather(true)" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white" title="Perbarui cuaca sekarang">
-            <svg id="refresh-weather-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 105.64 5.64L4 9m16 6l-1.64 3.36"/>
+          <button onclick="fetchWeather()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-cyan-300" title="Refresh Cuaca">
+            <svg id="weather-refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </button>
         </div>
 
-        <!-- Right: Timezone, Indonesian Date, Live Clock & Manual Fullscreen Button -->
+        <!-- Timezone, Date & Clock -->
         <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm">
           <span class="hidden sm:inline-flex items-center gap-1.5 text-white/80">
-            <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_10px_rgba(0,229,255,0.9)]"></span>
             Asia/Jakarta
           </span>
-          <span id="live-date" class="text-white/90 font-medium">Kamis, 17 Desember 2026</span>
-          <span id="live-clock" class="font-bold text-base sm:text-xl tracking-wider text-white bg-white/15 px-3.5 py-1 rounded-xl border border-white/25 tabular-nums shadow-inner">
-            00:00:00
-          </span>
-          <button id="btn-fullscreen" onclick="toggleFullscreen()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white/85 hover:text-white" title="Toggle Fullscreen (Manual)">
-            <svg id="icon-fullscreen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5h-4m4 0v-4m0 4l-5-5"/>
-            </svg>
-          </button>
+          <span id="live-date" class="text-white/85 font-medium">--</span>
+          <span id="live-clock" class="text-lg sm:text-xl font-bold tracking-wider text-white tabular-nums">00:00:00</span>
         </div>
       </header>
 
-      <!-- MAIN DASHBOARD VIEW -->
-      <main id="view-dashboard" class="grid grid-cols-1 xl:grid-cols-12 gap-4 lg:gap-5 flex-1">
+      <!-- Bento Grid Dashboard -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 flex-1">
 
-        <!-- Left & Center Column (9 Cols on XL) -->
-        <div class="xl:col-span-9 flex flex-col gap-4 lg:gap-5 min-w-0">
+        <!-- Left Main Column (8 cols on XL) -->
+        <div class="xl:col-span-8 flex flex-col gap-4">
 
           <!-- Top Row: Greeting + Schedule Today & Calendar -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
             <!-- Greeting & Quick Links (5 Cols) -->
             <section class="lg:col-span-5 glass-panel p-6 flex flex-col justify-between gap-6">
               <div>
-                <p class="text-[11px] uppercase tracking-[0.22em] text-orange-200/90 font-semibold mb-2">Personal Workspace</p>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cyan-300/90 font-semibold mb-2">Personal Workspace</p>
                 <h1 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight drop-shadow-sm">
-                  Hi, <span id="greeting-name" class="text-transparent bg-clip-text bg-gradient-to-r from-orange-300 to-amber-100 cursor-pointer hover:opacity-85 transition" onclick="openSettingsModal()" title="Klik untuk ubah nama">Name</span>,
-                  <br />
-                  <span class="text-white font-semibold">Have a great day.</span>
+                  Hi, <span id="greeting-name" class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-sky-200 cursor-pointer hover:opacity-85 transition" onclick="openSettingsModal()" title="Klik untuk ubah nama">Name</span>,
+                  <br />Have a great day.
                 </h1>
               </div>
 
-              <div class="flex flex-col gap-4">
-                <!-- Quick Shortcuts Bar -->
+              <!-- Main Quick App Icons + Custom Shortcuts -->
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-2.5">
+                  <a href="https://gemini.google.com" target="_blank" rel="noopener" class="glass-icon-btn w-10 h-10 rounded-xl flex items-center justify-center" title="Gemini">
+                    <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2c.4 5.2 4.8 9.6 10 10-5.2.4-9.6 4.8-10 10-.4-5.2-4.8-9.6-10-10 5.2-.4 9.6-4.8 10-10z"/>
+                    </svg>
+                  </a>
+                  <a href="https://www.google.com" target="_blank" rel="noopener" class="glass-icon-btn w-10 h-10 rounded-xl flex items-center justify-center font-bold text-white" title="Google">
+                    G
+                  </a>
+                  <a href="https://mail.google.com" target="_blank" rel="noopener" class="glass-icon-btn w-10 h-10 rounded-xl flex items-center justify-center" title="Gmail">
+                    <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </a>
+                </div>
+
+                <!-- Dynamic Shortcuts Bar -->
                 <div id="shortcuts-bar" class="flex flex-wrap items-center gap-2"></div>
               </div>
             </section>
 
-            <!-- Schedule Today & Interactive Calendar Card (7 Cols) -->
-            <section class="lg:col-span-7 glass-panel p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div class="flex flex-col justify-between gap-4 min-w-0">
-                <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-base font-semibold tracking-tight text-white">Schedule Today</h2>
-                  </div>
-                  <div id="schedule-today-list" class="flex flex-col gap-2 max-h-[220px] overflow-y-auto custom-scroll pr-1"></div>
+            <!-- Single Schedule Today & Interactive Calendar Card (7 Cols) -->
+            <section class="lg:col-span-7 glass-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Schedule Today (Read-only synced from All Schedule List) -->
+              <div class="flex flex-col gap-3 min-w-0">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-semibold text-white">Schedule Today</h2>
+                  <span id="today-count-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-300/35">0 tugas</span>
                 </div>
+                <div id="schedule-today-list" class="flex flex-col gap-2 max-h-[210px] overflow-y-auto custom-scroll pr-1"></div>
               </div>
 
-              <!-- Interactive Monthly Calendar with Schedule Dot Markers -->
-              <div class="flex flex-col justify-between bg-white/10 border border-white/20 rounded-2xl p-3.5 shadow-inner">
-                <div class="flex items-center justify-between mb-2.5">
-                  <h2 id="calendar-month-year" class="text-sm font-semibold text-white">Desember 2026</h2>
+              <!-- Built-in Interactive Calendar with Dot Markers -->
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-base font-semibold text-white">Calendar</h2>
                   <div class="flex items-center gap-1">
-                    <button onclick="changeCalendarMonth(-1)" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center text-white/85 hover:text-white transition" title="Bulan sebelumnya">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    </button>
-                    <button onclick="changeCalendarMonth(1)" class="w-7 h-7 rounded-lg hover:bg-white/20 flex items-center justify-center text-white/85 hover:text-white transition" title="Bulan berikutnya">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </button>
+                    <button onclick="changeCalendarMonth(-1)" class="w-6 h-6 rounded-lg glass-pill flex items-center justify-center text-white/80 hover:text-cyan-300 text-xs">‹</button>
+                    <span id="calendar-month-year" class="text-xs font-medium text-white/90 min-w-[92px] text-center">Month Year</span>
+                    <button onclick="changeCalendarMonth(1)" class="w-6 h-6 rounded-lg glass-pill flex items-center justify-center text-white/80 hover:text-cyan-300 text-xs">›</button>
                   </div>
                 </div>
-                <div>
-                  <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-white/60 mb-1">
-                    <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
-                  </div>
-                  <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+                <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-white/55 font-medium">
+                  <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
                 </div>
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center"></div>
               </div>
             </section>
           </div>
 
-          <!-- Bottom Row: 3 Regional Cards -->
-          <section class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 flex-1">
+          <!-- Bottom Row: Regional 1, 2, 3 Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+
             <!-- Regional 1 -->
-            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[260px]">
-              <div>
-                <div class="flex items-center justify-between mb-3">
+            <section class="glass-panel p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
                   <h2 class="text-base font-semibold text-white">Schedule Regional 1</h2>
-                  <div class="flex items-center gap-1.5">
-                    <button onclick="openRegionalLinksModal('reg1')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Edit tautan Regional 1">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                    </button>
-                  </div>
+                  <button onclick="openRegionalLinksModal('reg1')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-cyan-300" title="Edit tautan Regional 1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                  </button>
                 </div>
-                <div id="schedule-reg1-list" class="flex flex-col gap-2 max-h-[165px] overflow-y-auto custom-scroll pr-1"></div>
+                <div id="reg1-list" class="flex flex-col gap-2 max-h-[180px] overflow-y-auto custom-scroll pr-1"></div>
               </div>
-              <div id="links-reg1" class="grid grid-cols-4 gap-2 pt-3 border-t border-white/15"></div>
-            </div>
+              <div id="reg1-links" class="flex items-center justify-center gap-2 pt-2 border-t border-white/10"></div>
+            </section>
 
             <!-- Regional 2 -->
-            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[260px]">
-              <div>
-                <div class="flex items-center justify-between mb-3">
+            <section class="glass-panel p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
                   <h2 class="text-base font-semibold text-white">Schedule Regional 2</h2>
-                  <div class="flex items-center gap-1.5">
-                    <button onclick="openRegionalLinksModal('reg2')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Edit tautan Regional 2">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                    </button>
-                  </div>
+                  <button onclick="openRegionalLinksModal('reg2')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-cyan-300" title="Edit tautan Regional 2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                  </button>
                 </div>
-                <div id="schedule-reg2-list" class="flex flex-col gap-2 max-h-[165px] overflow-y-auto custom-scroll pr-1"></div>
+                <div id="reg2-list" class="flex flex-col gap-2 max-h-[180px] overflow-y-auto custom-scroll pr-1"></div>
               </div>
-              <div id="links-reg2" class="grid grid-cols-4 gap-2 pt-3 border-t border-white/15"></div>
-            </div>
+              <div id="reg2-links" class="flex items-center justify-center gap-2 pt-2 border-t border-white/10"></div>
+            </section>
 
             <!-- Regional 3 -->
-            <div class="glass-panel p-5 flex flex-col justify-between gap-4 min-h-[260px]">
-              <div>
-                <div class="flex items-center justify-between mb-3">
+            <section class="glass-panel p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
                   <h2 class="text-base font-semibold text-white">Schedule Regional 3</h2>
-                  <div class="flex items-center gap-1.5">
-                    <button onclick="openRegionalLinksModal('reg3')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-orange-200" title="Edit tautan Regional 3">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                    </button>
-                  </div>
+                  <button onclick="openRegionalLinksModal('reg3')" class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-white/80 hover:text-cyan-300" title="Edit tautan Regional 3">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                  </button>
                 </div>
-                <div id="schedule-reg3-list" class="flex flex-col gap-2 max-h-[165px] overflow-y-auto custom-scroll pr-1"></div>
+                <div id="reg3-list" class="flex flex-col gap-2 max-h-[180px] overflow-y-auto custom-scroll pr-1"></div>
               </div>
-              <div id="links-reg3" class="grid grid-cols-4 gap-2 pt-3 border-t border-white/15"></div>
-            </div>
-          </section>
+              <div id="reg3-links" class="flex items-center justify-center gap-2 pt-2 border-t border-white/10"></div>
+            </section>
+          </div>
         </div>
 
-        <!-- Right Column (3 Cols on XL): All Schedule List & YouTube Player -->
-        <aside class="xl:col-span-3 flex flex-col gap-4 lg:gap-5 min-w-0">
+        <!-- Right Column (4 cols on XL): All Schedule List + YouTube Player -->
+        <div class="xl:col-span-4 flex flex-col gap-4">
 
-          <!-- All Schedule List Card -->
-          <section class="glass-panel p-5 flex flex-col gap-3 flex-1 min-h-[340px]">
+          <!-- All Schedule List (ONLY place to add new schedules) -->
+          <section class="glass-panel p-5 flex flex-col gap-3 flex-1 min-h-[360px]">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-semibold text-white">All Schedule List</h2>
-              <span id="total-tasks-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-orange-500/30 text-orange-100 border border-orange-300/35">0 aktif</span>
+              <span id="total-tasks-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-cyan-500/25 text-cyan-100 border border-cyan-300/45 shadow-[0_0_10px_rgba(0,229,255,0.2)]">0 aktif</span>
             </div>
 
             <!-- Filter Pills -->
             <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1 text-[11px]">
-              <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-2.5 py-1 rounded-full bg-orange-500 text-white font-medium shrink-0">All</button>
-              <button onclick="setFilter('today')" data-filter="today" class="filter-btn px-2.5 py-1 rounded-full glass-pill text-white/85 shrink-0">Today</button>
-              <button onclick="setFilter('reg1')" data-filter="reg1" class="filter-btn px-2.5 py-1 rounded-full glass-pill text-white/85 shrink-0">Reg 1</button>
-              <button onclick="setFilter('reg2')" data-filter="reg2" class="filter-btn px-2.5 py-1 rounded-full glass-pill text-white/85 shrink-0">Reg 2</button>
-              <button onclick="setFilter('reg3')" data-filter="reg3" class="filter-btn px-2.5 py-1 rounded-full glass-pill text-white/85 shrink-0">Reg 3</button>
+              <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-2.5 py-1 rounded-full bg-cyan-400 text-slate-950 font-semibold shrink-0 shadow-[0_0_12px_rgba(0,229,255,0.45)]">All</button>
+              <button onclick="setFilter('today')" data-filter="today" class="filter-btn glass-pill px-2.5 py-1 rounded-full text-white/85 shrink-0">Today</button>
+              <button onclick="setFilter('reg1')" data-filter="reg1" class="filter-btn glass-pill px-2.5 py-1 rounded-full text-white/85 shrink-0">Reg 1</button>
+              <button onclick="setFilter('reg2')" data-filter="reg2" class="filter-btn glass-pill px-2.5 py-1 rounded-full text-white/85 shrink-0">Reg 2</button>
+              <button onclick="setFilter('reg3')" data-filter="reg3" class="filter-btn glass-pill px-2.5 py-1 rounded-full text-white/85 shrink-0">Reg 3</button>
             </div>
 
-            <!-- Quick Add Form (Dark Frosted Glass Inputs + Deadline) -->
+            <!-- Add New Task Form (Dark Frosted Inputs) -->
             <form onsubmit="handleQuickAddTask(event)" class="flex flex-col gap-2">
-              <input id="quick-task-input" type="text" placeholder="Tambah jadwal baru..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-              <input id="quick-task-deadline" type="datetime-local" title="Deadline jadwal (opsional)" class="glass-input w-full rounded-xl px-3 py-1.5 text-xs" />
-              <div class="flex items-center gap-2">
-                <select id="quick-task-category" class="glass-input flex-1 rounded-xl px-2.5 py-1.5 text-xs">
-                  <option value="today" class="bg-[#1e1b18] text-white">Today</option>
-                  <option value="reg1" class="bg-[#1e1b18] text-white">Regional 1</option>
-                  <option value="reg2" class="bg-[#1e1b18] text-white">Regional 2</option>
-                  <option value="reg3" class="bg-[#1e1b18] text-white">Regional 3</option>
+              <input id="quick-task-title" type="text" required placeholder="Tambah jadwal baru..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="quick-task-cat" class="glass-input rounded-xl px-2.5 py-1.5 text-[11px] flex-1 min-w-[90px]">
+                  <option value="today">Today</option>
+                  <option value="reg1">Regional 1</option>
+                  <option value="reg2">Regional 2</option>
+                  <option value="reg3">Regional 3</option>
                 </select>
-                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-xs font-semibold text-white shadow-lg shadow-orange-500/25 transition">Tambah</button>
+                <input id="quick-task-deadline" type="datetime-local" class="glass-input rounded-xl px-2 py-1.5 text-[11px] flex-[1.5] min-w-[140px]" />
+                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/35 transition">Tambah</button>
               </div>
             </form>
 
-            <!-- Combined List -->
-            <div id="all-schedule-list" class="flex flex-col gap-2 flex-1 max-h-[260px] xl:max-h-[320px] overflow-y-auto custom-scroll pr-1 mt-1"></div>
+            <!-- Scrollable All Tasks Container -->
+            <div id="all-tasks-list" class="flex flex-col gap-2 overflow-y-auto custom-scroll pr-1 flex-1 max-h-[300px]"></div>
           </section>
 
           <!-- YouTube Video Player Widget -->
           <section class="glass-panel p-4 flex flex-col gap-2.5">
-            <div class="flex items-center justify-between px-1">
-              <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-red-500 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-                <span class="text-sm font-semibold text-white">YouTube Player</span>
-              </div>
-              <button onclick="openSettingsModal('youtube')" class="text-[11px] text-white/75 hover:text-orange-200 transition">Pengaturan</button>
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span>
+                YouTube Player
+              </h2>
+              <button onclick="openSettingsModal('youtube')" class="text-[11px] text-white/75 hover:text-cyan-300 transition">Pengaturan</button>
             </div>
             <div class="rounded-2xl overflow-hidden border border-white/20 bg-black/40 shadow-inner aspect-video">
-              <iframe
-                id="youtube-iframe"
-                src="https://www.youtube.com/embed/jfKfPfyJRdk?rel=0"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                loading="lazy"
-                title="YouTube Video Player">
-              </iframe>
+              <iframe id="youtube-iframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <!-- Inline Quick URL Switcher (Dark Glass Input) -->
             <form onsubmit="handleQuickYoutubeSwitch(event)" class="flex items-center gap-1.5">
               <input id="quick-yt-input" type="text" placeholder="Paste URL / ID YouTube..." class="glass-input flex-1 rounded-xl px-2.5 py-1.5 text-[11px]" />
-              <button type="submit" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-orange-500/80 border border-white/20 text-[11px] font-medium text-white transition">Putar</button>
+              <button type="submit" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-cyan-400 hover:text-slate-950 border border-white/20 text-[11px] font-medium text-white transition">Putar</button>
             </form>
           </section>
-
-        </aside>
-      </main>
-
-      <!-- TELEGRAM HUB VIEW (SPA Tab — Pure Client-Side, No Bot Token / No External API Calls) -->
-      <section id="view-telegram" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 flex-1">
-        <!-- Left: Quick Launch Telegram Web -->
-        <div class="lg:col-span-5 glass-panel p-6 flex flex-col gap-5">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-sky-500/25 border border-sky-300/40 flex items-center justify-center text-sky-300">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-              </svg>
-            </div>
-            <div>
-              <h2 class="text-xl font-bold text-white">Telegram Hub</h2>
-              <p class="text-xs text-white/70">Akses cepat & pintasan grup/channel pribadi</p>
-            </div>
-          </div>
-
-          <p class="text-xs text-white/80 leading-relaxed bg-white/10 border border-white/15 rounded-2xl p-4">
-            Halaman ini aman digunakan tanpa menyimpan token atau kredensial apa pun. Buka <strong>Telegram Web A / K</strong> langsung melalui tab baru atau jendela popup di bawah ini.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a href="https://web.telegram.org/k/" target="_blank" rel="noopener noreferrer" class="glass-pill px-4 py-3 rounded-2xl flex items-center justify-between text-sm font-semibold text-white hover:border-sky-300/60">
-              <span>Telegram Web K</span>
-              <span class="text-sky-300">↗</span>
-            </a>
-            <a href="https://web.telegram.org/a/" target="_blank" rel="noopener noreferrer" class="glass-pill px-4 py-3 rounded-2xl flex items-center justify-between text-sm font-semibold text-white hover:border-sky-300/60">
-              <span>Telegram Web A</span>
-              <span class="text-sky-300">↗</span>
-            </a>
-          </div>
-
-          <button onclick="openTelegramPopup('https://web.telegram.org/k/')" class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 hover:to-blue-400 text-xs font-semibold text-white shadow-lg shadow-sky-500/25 transition">
-            Buka di Jendela Popup Telegram
-          </button>
         </div>
-
-        <!-- Right: Customizable Telegram Shortcuts (CRUD) -->
-        <div class="lg:col-span-7 glass-panel p-6 flex flex-col gap-4">
-          <div class="flex items-center justify-between border-b border-white/15 pb-3">
-            <div>
-              <h3 class="text-lg font-semibold text-white">Pintasan Grup / Channel / Kontak</h3>
-              <p class="text-xs text-white/65">Semua pintasan tersimpan lokal di browser Anda.</p>
-            </div>
-            <button onclick="openTelegramShortcutModal()" class="px-3.5 py-1.5 rounded-xl bg-sky-500/80 hover:bg-sky-400 text-xs font-semibold text-white transition">+ Tambah</button>
-          </div>
-
-          <div id="tg-shortcuts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto custom-scroll pr-1"></div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </main>
   </div>
 
-  <!-- MODAL: Add Quick Shortcut -->
-  <div id="modal-shortcut" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
-    <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
+  <!-- Modal: Add Shortcut -->
+  <div id="modal-shortcut" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md p-6 flex flex-col gap-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold">Tambah Shortcut Cepat</h3>
-        <button onclick="closeModal('modal-shortcut')" class="text-white/70 hover:text-white">✕</button>
+        <h3 class="text-base font-semibold text-white">Tambah Shortcut</h3>
+        <button onclick="closeModal('modal-shortcut')" class="text-white/60 hover:text-white">✕</button>
       </div>
       <form onsubmit="saveNewShortcut(event)" class="flex flex-col gap-3">
         <div>
-          <label class="text-xs text-white/80 mb-1 block">Nama Shortcut</label>
-          <input id="shortcut-name-input" type="text" required placeholder="Contoh: GitHub" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+          <label class="text-[11px] text-white/70 mb-1 block">Nama Shortcut</label>
+          <input id="sc-name" type="text" required placeholder="Contoh: GitHub" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
         </div>
         <div>
-          <label class="text-xs text-white/80 mb-1 block">URL Tujuan</label>
-          <input id="shortcut-url-input" type="url" required placeholder="https://github.com" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+          <label class="text-[11px] text-white/70 mb-1 block">URL Tujuan</label>
+          <input id="sc-url" type="url" required placeholder="https://github.com" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
         </div>
         <div class="flex justify-end gap-2 mt-2">
           <button type="button" onclick="closeModal('modal-shortcut')" class="px-4 py-2 rounded-xl text-xs text-white/80 hover:bg-white/15">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-white">Simpan</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-[0_0_12px_rgba(0,229,255,0.4)]">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: Add/Edit Task with Deadline -->
-  <div id="modal-task" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
-    <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
+  <!-- Modal: Edit Regional Links -->
+  <div id="modal-regional-links" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md p-6 flex flex-col gap-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold">Tambah Jadwal</h3>
-        <button onclick="closeModal('modal-task')" class="text-white/70 hover:text-white">✕</button>
+        <h3 id="modal-reg-title" class="text-base font-semibold text-white">Tautan Regional</h3>
+        <button onclick="closeModal('modal-regional-links')" class="text-white/60 hover:text-white">✕</button>
       </div>
-      <form onsubmit="saveModalTask(event)" class="flex flex-col gap-3">
+      <form onsubmit="saveRegionalLinks(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="edit-reg-key" />
         <div>
-          <label class="text-xs text-white/80 mb-1 block">Nama Jadwal / Tugas</label>
-          <input id="modal-task-title" type="text" required placeholder="Tulis jadwal..." class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+          <label class="text-[11px] text-white/70 mb-1 block">URL Google Sheets</label>
+          <input id="reg-link-sheets" type="url" placeholder="https://docs.google.com/spreadsheets/..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
         </div>
         <div>
-          <label class="text-xs text-white/80 mb-1 block">Deadline (Opsional)</label>
-          <input id="modal-task-deadline" type="datetime-local" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+          <label class="text-[11px] text-white/70 mb-1 block">URL Google Drive</label>
+          <input id="reg-link-drive" type="url" placeholder="https://drive.google.com/..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
         </div>
         <div>
-          <label class="text-xs text-white/80 mb-1 block">Kategori</label>
-          <select id="modal-task-category" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
-            <option value="today" class="bg-[#1e1b18] text-white">Schedule Today</option>
-            <option value="reg1" class="bg-[#1e1b18] text-white">Schedule Regional 1</option>
-            <option value="reg2" class="bg-[#1e1b18] text-white">Schedule Regional 2</option>
-            <option value="reg3" class="bg-[#1e1b18] text-white">Schedule Regional 3</option>
-          </select>
-        </div>
-        <div class="flex justify-end gap-2 mt-2">
-          <button type="button" onclick="closeModal('modal-task')" class="px-4 py-2 rounded-xl text-xs text-white/80 hover:bg-white/15">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-white">Simpan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Edit Regional App Links (Per Regional) -->
-  <div id="modal-regional-links" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
-    <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
-      <div class="flex items-center justify-between">
-        <h3 id="modal-reg-title" class="text-lg font-semibold">Kelola Tautan Regional</h3>
-        <button onclick="closeModal('modal-regional-links')" class="text-white/70 hover:text-white">✕</button>
-      </div>
-      <form onsubmit="saveRegionalLinksModal(event)" class="flex flex-col gap-3">
-        <input id="edit-reg-key" type="hidden" />
-        <div>
-          <label class="text-xs text-white/80 mb-1 block">Google Sheets URL</label>
-          <input id="edit-reg-sheets" type="url" required class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          <label class="text-[11px] text-white/70 mb-1 block">URL Folder / Laporan</label>
+          <input id="reg-link-folder" type="url" placeholder="https://..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
         </div>
         <div>
-          <label class="text-xs text-white/80 mb-1 block">Google Drive URL</label>
-          <input id="edit-reg-drive" type="url" required class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-        </div>
-        <div>
-          <label class="text-xs text-white/80 mb-1 block">Folder / Workspace URL</label>
-          <input id="edit-reg-folder" type="url" required class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-        </div>
-        <div>
-          <label class="text-xs text-white/80 mb-1 block">Instagram URL</label>
-          <input id="edit-reg-ig" type="url" required class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+          <label class="text-[11px] text-white/70 mb-1 block">URL Instagram / Sosial</label>
+          <input id="reg-link-ig" type="url" placeholder="https://instagram.com/..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
         </div>
         <div class="flex justify-end gap-2 mt-2">
           <button type="button" onclick="closeModal('modal-regional-links')" class="px-4 py-2 rounded-xl text-xs text-white/80 hover:bg-white/15">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-white">Simpan</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-[0_0_12px_rgba(0,229,255,0.4)]">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: Add / Edit Telegram Shortcut -->
-  <div id="modal-tg-shortcut" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
-    <div class="glass-panel w-full max-w-sm p-6 flex flex-col gap-4 border border-white/30">
+  <!-- Modal: Settings -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-xl max-h-[90vh] overflow-y-auto custom-scroll p-6 flex flex-col gap-5">
       <div class="flex items-center justify-between">
-        <h3 id="modal-tg-title" class="text-lg font-semibold">Tambah Pintasan Telegram</h3>
-        <button onclick="closeModal('modal-tg-shortcut')" class="text-white/70 hover:text-white">✕</button>
-      </div>
-      <form onsubmit="saveTelegramShortcut(event)" class="flex flex-col gap-3">
-        <input id="tg-edit-id" type="hidden" />
-        <div>
-          <label class="text-xs text-white/80 mb-1 block">Nama Grup / Channel / Kontak</label>
-          <input id="tg-sc-name" type="text" required placeholder="Contoh: Tim Kerja" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label class="text-xs text-white/80 mb-1 block">URL Tautan Telegram</label>
-          <input id="tg-sc-url" type="url" required placeholder="https://t.me/..." class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
-        </div>
-        <div class="flex justify-end gap-2 mt-2">
-          <button type="button" onclick="closeModal('modal-tg-shortcut')" class="px-4 py-2 rounded-xl text-xs text-white/80 hover:bg-white/15">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-white">Simpan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Settings & Background Switcher -->
-  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="glass-panel w-full max-w-xl max-h-[92vh] overflow-y-auto custom-scroll p-6 flex flex-col gap-5 border border-white/30">
-      <div class="flex items-center justify-between border-b border-white/15 pb-3">
-        <div>
-          <h3 class="text-lg font-semibold">Pengaturan & Background</h3>
-          <p class="text-xs text-white/65">Semua pengaturan tersimpan otomatis di browser (localStorage).</p>
-        </div>
-        <button onclick="closeModal('modal-settings')" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-white/80 hover:text-white">✕</button>
+        <h3 class="text-lg font-semibold text-white">Pengaturan Dashboard</h3>
+        <button onclick="closeModal('modal-settings')" class="text-white/60 hover:text-white text-lg">✕</button>
       </div>
 
       <form onsubmit="saveSettings(event)" class="flex flex-col gap-5">
         <!-- Profile -->
         <div>
-          <label class="text-xs font-semibold uppercase tracking-wider text-orange-200 mb-2 block">Nama Sapaan</label>
+          <label class="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-2 block">Nama Sapaan</label>
           <input id="set-name" type="text" placeholder="Nama Anda..." class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
         </div>
 
         <!-- Weather Location Settings (Open-Meteo, manual coordinates) -->
         <div id="section-weather" class="border-t border-white/15 pt-4 flex flex-col gap-3">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-orange-200">Lokasi Cuaca (Open-Meteo)</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="text-[11px] text-white/75 mb-1 block">Nama Kota</label>
-              <input id="set-weather-city" type="text" placeholder="Jakarta" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-            </div>
-            <div>
-              <label class="text-[11px] text-white/75 mb-1 block">Latitude</label>
-              <input id="set-weather-lat" type="number" step="0.0001" placeholder="-6.2088" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-            </div>
-            <div>
-              <label class="text-[11px] text-white/75 mb-1 block">Longitude</label>
-              <input id="set-weather-lon" type="number" step="0.0001" placeholder="106.8456" class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
-            </div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Lokasi Cuaca (Open-Meteo)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="set-city" type="text" placeholder="Nama Kota" class="glass-input rounded-xl px-3 py-2 text-xs" />
+            <input id="set-lat" type="number" step="0.0001" placeholder="Latitude (-6.2088)" class="glass-input rounded-xl px-3 py-2 text-xs" />
+            <input id="set-lon" type="number" step="0.0001" placeholder="Longitude (106.8456)" class="glass-input rounded-xl px-3 py-2 text-xs" />
           </div>
         </div>
 
         <!-- Background Photo & Moving Video Controls -->
         <div id="section-background" class="border-t border-white/15 pt-4 flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-orange-200">Background (Foto & Video Bergerak)</h4>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Background (Foto & Video Bergerak)</h4>
             <div class="flex items-center gap-1 bg-white/10 p-1 rounded-xl border border-white/20 text-xs">
-              <button type="button" id="btn-bg-type-image" onclick="setBgTypeUI('image')" class="px-3 py-1 rounded-lg font-medium bg-orange-500 text-white transition">Foto</button>
+              <button type="button" id="btn-bg-type-image" onclick="setBgTypeUI('image')" class="px-3 py-1 rounded-lg font-semibold bg-cyan-400 text-slate-950 transition">Foto</button>
               <button type="button" id="btn-bg-type-video" onclick="setBgTypeUI('video')" class="px-3 py-1 rounded-lg font-medium text-white/75 hover:text-white transition">Video</button>
             </div>
           </div>
 
           <div>
-            <label id="bg-url-label" class="text-[11px] text-white/75 mb-1 block">URL Foto Background</label>
+            <label id="label-bg-url" class="text-[11px] text-white/70 mb-1 block">URL Foto Background</label>
             <input id="set-bg-url" type="text" placeholder="https://..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <label class="glass-pill cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-white hover:border-orange-300">
-              <svg class="w-4 h-4 text-orange-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            <label class="glass-pill cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-white hover:border-cyan-300">
+              <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
               Upload dari Perangkat
               <input id="set-bg-file" type="file" accept="image/*,video/mp4,video/webm" class="hidden" onchange="handleBgFileUpload(event)" />
             </label>
-            <span id="bg-file-status" class="text-[11px] text-white/60">JPG, PNG, WebP, MP4, WebM</span>
-          </div>
-
-          <div class="flex flex-col gap-1.5">
-            <span class="text-[11px] text-white/70">Preset Cepat:</span>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
               <button type="button" onclick="applyPresetBg('image', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80')" class="glass-pill px-2.5 py-1.5 rounded-xl text-white/90 hover:text-white truncate">Interior Hangat</button>
-              <button type="button" onclick="applyPresetBg('image', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80')" class="glass-pill px-2.5 py-1.5 rounded-xl text-white/90 hover:text-white truncate">Minimalist Room</button>
               <button type="button" onclick="applyPresetBg('image', 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80')" class="glass-pill px-2.5 py-1.5 rounded-xl text-white/90 hover:text-white truncate">Senja Pantai</button>
-              <button type="button" onclick="applyPresetBg('video', 'https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4')" class="glass-pill px-2.5 py-1.5 rounded-xl text-orange-200 hover:text-white truncate">Video Ombak</button>
+              <button type="button" onclick="applyPresetBg('video', 'https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4')" class="glass-pill px-2.5 py-1.5 rounded-xl text-cyan-300 hover:text-white truncate">Video Ombak</button>
             </div>
           </div>
 
@@ -774,14 +620,14 @@
             <div>
               <div class="flex items-center justify-between text-[11px] mb-1.5">
                 <span class="text-white/80">Glass Blur</span>
-                <span id="label-blur-val" class="font-semibold text-orange-200">24px</span>
+                <span id="label-blur-val" class="font-semibold text-cyan-300">24px</span>
               </div>
               <input id="set-glass-blur" type="range" min="4" max="44" value="24" class="glass-slider" oninput="previewGlassBlur(this.value)" />
             </div>
             <div>
               <div class="flex items-center justify-between text-[11px] mb-1.5">
                 <span class="text-white/80">Overlay Gelap Background</span>
-                <span id="label-overlay-val" class="font-semibold text-orange-200">38%</span>
+                <span id="label-overlay-val" class="font-semibold text-cyan-300">38%</span>
               </div>
               <input id="set-bg-overlay" type="range" min="0" max="80" value="38" class="glass-slider" oninput="previewBgOverlay(this.value)" />
             </div>
@@ -790,8 +636,20 @@
 
         <!-- YouTube URL -->
         <div id="section-youtube" class="border-t border-white/15 pt-4">
-          <label class="text-xs font-semibold uppercase tracking-wider text-orange-200 mb-1.5 block">YouTube Video / Playlist URL atau ID</label>
+          <label class="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1.5 block">YouTube Video / Playlist URL atau ID</label>
           <input id="set-youtube" type="text" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..." class="glass-input w-full rounded-xl px-3 py-2 text-xs" />
+        </div>
+
+        <!-- Backup Export / Import -->
+        <div class="border-t border-white/15 pt-4 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-white/75">Backup / Pindah Data (.json)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportData()" class="glass-pill px-3 py-1.5 rounded-xl text-[11px] font-medium text-white hover:text-cyan-300">Export JSON</button>
+            <label class="glass-pill cursor-pointer px-3 py-1.5 rounded-xl text-[11px] font-medium text-white hover:text-cyan-300">
+              Import JSON
+              <input type="file" accept="application/json" class="hidden" onchange="importData(event)" />
+            </label>
+          </div>
         </div>
 
         <!-- Footer Actions -->
@@ -799,7 +657,7 @@
           <button type="button" onclick="resetDashboardData()" class="px-3.5 py-2 rounded-xl text-xs text-red-200 hover:bg-red-500/25 border border-red-300/30 transition">Reset Default</button>
           <div class="flex items-center gap-2">
             <button type="button" onclick="closeModal('modal-settings')" class="px-4 py-2 rounded-xl text-xs text-white/80 hover:bg-white/15">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white shadow-lg shadow-orange-500/25">Simpan Pengaturan</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 shadow-lg shadow-cyan-500/35">Simpan Pengaturan</button>
           </div>
         </div>
       </form>
@@ -807,67 +665,66 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden glass-panel px-4 py-2.5 text-xs font-medium text-white border border-orange-300/50 shadow-2xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden glass-panel px-4 py-2.5 text-xs font-medium text-white border border-cyan-300/60 shadow-[0_0_20px_rgba(0,229,255,0.3)]"></div>
 
   <script>
-    const STORAGE_KEY = 'spatial_glass_dashboard_safe_v1';
+    const STORAGE_KEY = 'spatial_glass_dashboard_v3';
+
+    const CATEGORY_META = {
+      today: { label: 'Today', badgeClass: 'bg-cyan-500/30 text-cyan-100' },
+      reg1: { label: 'Reg 1', badgeClass: 'bg-sky-500/30 text-sky-100' },
+      reg2: { label: 'Reg 2', badgeClass: 'bg-emerald-500/30 text-emerald-100' },
+      reg3: { label: 'Reg 3', badgeClass: 'bg-violet-500/30 text-violet-100' }
+    };
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     const DEFAULT_STATE = {
       name: 'Name',
+      city: 'Jakarta',
+      lat: -6.2088,
+      lon: 106.8456,
       bgType: 'image',
       bgUrl: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80',
       glassBlur: 24,
       bgOverlay: 38,
-      weather: {
-        city: 'Jakarta',
-        lat: -6.2088,
-        lon: 106.8456
-      },
-      youtubeUrl: 'https://www.youtube.com/embed/jfKfPfyJRdk?rel=0',
-      regionalLinksByRegion: {
+      youtubeUrl: 'https://www.youtube.com/watch?v=jfKfPfyJRdk',
+      shortcuts: [
+        { id: 'sc-1', name: 'GitHub', url: 'https://github.com' },
+        { id: 'sc-2', name: 'YouTube', url: 'https://youtube.com' }
+      ],
+      regionalLinks: {
         reg1: {
           sheets: 'https://docs.google.com/spreadsheets',
           drive: 'https://drive.google.com',
-          folder: 'https://drive.google.com/drive/my-drive',
-          ig: 'https://www.instagram.com'
+          folder: 'https://drive.google.com',
+          ig: 'https://instagram.com'
         },
         reg2: {
           sheets: 'https://docs.google.com/spreadsheets',
           drive: 'https://drive.google.com',
-          folder: 'https://drive.google.com/drive/my-drive',
-          ig: 'https://www.instagram.com'
+          folder: 'https://drive.google.com',
+          ig: 'https://instagram.com'
         },
         reg3: {
           sheets: 'https://docs.google.com/spreadsheets',
           drive: 'https://drive.google.com',
-          folder: 'https://drive.google.com/drive/my-drive',
-          ig: 'https://www.instagram.com'
+          folder: 'https://drive.google.com',
+          ig: 'https://instagram.com'
         }
       },
-      telegramShortcuts: [
-        { id: 'tg1', name: 'Telegram Web K', url: 'https://web.telegram.org/k/' },
-        { id: 'tg2', name: 'Telegram Tips', url: 'https://t.me/telegram' }
-      ],
-      shortcuts: [
-        { id: 's1', name: 'GitHub', url: 'https://github.com' },
-        { id: 's2', name: 'YouTube', url: 'https://youtube.com' },
-        { id: 's3', name: 'Notion', url: 'https://www.notion.so' }
-      ],
       tasks: [
-        { id: 't1', text: 'Review laporan harian & email masuk', category: 'today', deadline: '', done: false },
-        { id: 't2', text: 'Sync meeting tim pukul 10:30 WIB', category: 'today', deadline: '', done: true },
-        { id: 't3', text: 'Update spreadsheet penjualan Q4', category: 'today', deadline: '', done: false },
-        { id: 't4', text: 'Follow up vendor area Barat', category: 'reg1', deadline: '', done: false },
-        { id: 't5', text: 'Rekap distribusi cabang Bandung', category: 'reg2', deadline: '', done: false },
-        { id: 't6', text: 'Jadwal kunjungan Surabaya', category: 'reg3', deadline: '', done: false }
+        { id: 't-1', title: 'Review laporan harian', category: 'today', deadline: `${getTodayISO()}T17:00`, done: false },
+        { id: 't-2', title: 'Cek jadwal operasional Regional 1', category: 'reg1', deadline: `${getTodayISO()}T15:00`, done: false },
+        { id: 't-3', title: 'Koordinasi tim Regional 2', category: 'reg2', deadline: '', done: false },
+        { id: 't-4', title: 'Update data Regional 3', category: 'reg3', deadline: '', done: false }
       ]
-    };
-
-    const CATEGORY_META = {
-      today: { label: 'Today', badgeClass: 'bg-orange-500/30 text-orange-100' },
-      reg1: { label: 'Reg 1', badgeClass: 'bg-sky-500/30 text-sky-100' },
-      reg2: { label: 'Reg 2', badgeClass: 'bg-emerald-500/30 text-emerald-100' },
-      reg3: { label: 'Reg 3', badgeClass: 'bg-violet-500/30 text-violet-100' }
     };
 
     function loadState() {
@@ -878,119 +735,140 @@
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
           ...parsed,
-          weather: { ...DEFAULT_STATE.weather, ...(parsed.weather || {}) },
-          regionalLinksByRegion: {
-            ...DEFAULT_STATE.regionalLinksByRegion,
-            ...(parsed.regionalLinksByRegion || {})
+          regionalLinks: {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE.regionalLinks)),
+            ...(parsed.regionalLinks || {})
           }
         };
-      } catch {
+      } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
-    }
-
-    let state = loadState();
-    let currentFilter = 'all';
-    let calViewDate = new Date();
-    let pendingBgType = state.bgType;
-    let currentObjectUrl = null;
-
-    function getTodayDateString() {
-      const parts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Jakarta',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).formatToParts(new Date());
-      const y = parts.find(p => p.type === 'year')?.value;
-      const m = parts.find(p => p.type === 'month')?.value;
-      const d = parts.find(p => p.type === 'day')?.value;
-      return `${y}-${m}-${d}`;
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        return true;
-      } catch {
-        return false;
+      } catch (e) {
+        showToast('Penyimpanan penuh (gunakan URL jika file terlalu besar)');
       }
     }
+
+    let state = loadState();
+    let currentFilter = 'all';
+    let calDate = new Date();
+    let tempBgType = state.bgType || 'image';
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    /* Manual Fullscreen Toggle (Only triggered by user click) */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function switchView(view) {
+      if (view === 'home') {
+        document.getElementById('nav-home').classList.add('active');
+      }
+    }
+
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        if (document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
         }
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
+      } catch (e) {
+        showToast('Fullscreen tidak didukung browser ini');
       }
     }
 
-    /* Convert YouTube URL / ID / Playlist to Embed URL */
-    function toYoutubeEmbedUrl(input) {
-      if (!input) return DEFAULT_STATE.youtubeUrl;
-      const trimmed = input.trim();
-      if (trimmed.includes('youtube.com/embed/')) return trimmed;
-
-      const listMatch = trimmed.match(/[?&]list=([a-zA-Z0-9_-]+)/);
-      if (listMatch && !trimmed.includes('watch?v=')) {
-        return `https://www.youtube.com/embed/videoseries?list=${listMatch[1]}`;
-      }
-      const watchMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
-      if (watchMatch) {
-        return `https://www.youtube.com/embed/${watchMatch[1]}?rel=0`;
-      }
-      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
-        return `https://www.youtube.com/embed/${trimmed}?rel=0`;
-      }
-      return DEFAULT_STATE.youtubeUrl;
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
     }
 
-    function handleQuickYoutubeSwitch(e) {
-      e.preventDefault();
-      const input = document.getElementById('quick-yt-input');
-      const val = input.value.trim();
-      if (!val) return;
-      state.youtubeUrl = toYoutubeEmbedUrl(val);
-      input.value = '';
-      saveState();
-      renderProfile();
-      showToast('Video YouTube diperbarui');
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
     }
 
-    /* Background System */
-    function renderBackground() {
-      const imgEl = document.getElementById('bg-image');
-      const vidEl = document.getElementById('bg-video');
+    /* Background & Theme */
+    function applyBackground() {
+      const img = document.getElementById('bg-image');
+      const vid = document.getElementById('bg-video');
       document.documentElement.style.setProperty('--glass-blur', `${state.glassBlur}px`);
       document.documentElement.style.setProperty('--bg-overlay', (state.bgOverlay / 100).toFixed(2));
 
       if (state.bgType === 'video' && state.bgUrl) {
-        imgEl.classList.add('hidden');
-        vidEl.classList.remove('hidden');
-        if (vidEl.src !== state.bgUrl) {
-          vidEl.src = state.bgUrl;
-          vidEl.play().catch(() => {});
+        img.classList.add('hidden');
+        vid.classList.remove('hidden');
+        if (vid.src !== state.bgUrl) {
+          vid.src = state.bgUrl;
+          vid.load();
+          vid.play().catch(() => {});
         }
       } else {
-        vidEl.classList.add('hidden');
-        vidEl.removeAttribute('src');
-        if (state.bgUrl) {
-          imgEl.src = state.bgUrl;
-          imgEl.classList.remove('hidden');
-        } else {
-          imgEl.classList.add('hidden');
-        }
+        vid.classList.add('hidden');
+        vid.pause();
+        img.classList.remove('hidden');
+        img.style.opacity = '1';
+        img.src = state.bgUrl || DEFAULT_STATE.bgUrl;
+      }
+    }
+
+    function setBgTypeUI(type) {
+      tempBgType = type;
+      const btnImg = document.getElementById('btn-bg-type-image');
+      const btnVid = document.getElementById('btn-bg-type-video');
+      const label = document.getElementById('label-bg-url');
+      if (type === 'video') {
+        btnVid.className = 'px-3 py-1 rounded-lg font-semibold bg-cyan-400 text-slate-950 transition';
+        btnImg.className = 'px-3 py-1 rounded-lg font-medium text-white/75 hover:text-white transition';
+        label.textContent = 'URL Video Background (.mp4 / .webm)';
+      } else {
+        btnImg.className = 'px-3 py-1 rounded-lg font-semibold bg-cyan-400 text-slate-950 transition';
+        btnVid.className = 'px-3 py-1 rounded-lg font-medium text-white/75 hover:text-white transition';
+        label.textContent = 'URL Foto Background';
+      }
+    }
+
+    function applyPresetBg(type, url) {
+      setBgTypeUI(type);
+      document.getElementById('set-bg-url').value = url;
+      showToast('Preset dipilih — klik Simpan Pengaturan');
+    }
+
+    function handleBgFileUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.type.startsWith('video/')) {
+        const objUrl = URL.createObjectURL(file);
+        setBgTypeUI('video');
+        document.getElementById('set-bg-url').value = objUrl;
+        showToast('Video dimuat (gunakan URL jika ingin permanen saat reload)');
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          setBgTypeUI('image');
+          document.getElementById('set-bg-url').value = reader.result;
+          showToast('Foto dimuat — klik Simpan Pengaturan');
+        };
+        reader.readAsDataURL(file);
       }
     }
 
@@ -1004,143 +882,115 @@
       document.documentElement.style.setProperty('--bg-overlay', (val / 100).toFixed(2));
     }
 
-    function setBgTypeUI(type) {
-      pendingBgType = type;
-      const btnImg = document.getElementById('btn-bg-type-image');
-      const btnVid = document.getElementById('btn-bg-type-video');
-      const label = document.getElementById('bg-url-label');
-      if (type === 'video') {
-        btnVid.className = 'px-3 py-1 rounded-lg font-medium bg-orange-500 text-white transition';
-        btnImg.className = 'px-3 py-1 rounded-lg font-medium text-white/75 hover:text-white transition';
-        label.textContent = 'URL Video Background (.mp4 / .webm)';
-      } else {
-        btnImg.className = 'px-3 py-1 rounded-lg font-medium bg-orange-500 text-white transition';
-        btnVid.className = 'px-3 py-1 rounded-lg font-medium text-white/75 hover:text-white transition';
-        label.textContent = 'URL Foto Background';
-      }
+    /* YouTube Player */
+    function parseYoutubeEmbed(input) {
+      if (!input) return 'https://www.youtube.com/embed/jfKfPfyJRdk';
+      const val = input.trim();
+      if (val.includes('youtube.com/embed/')) return val;
+      try {
+        const listMatch = val.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+        if (listMatch) return `https://www.youtube.com/embed/videoseries?list=${listMatch[1]}`;
+        const vMatch = val.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+        if (vMatch) return `https://www.youtube.com/embed/${vMatch[1]}`;
+        const shortMatch = val.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+        if (/^[a-zA-Z0-9_-]{11}$/.test(val)) return `https://www.youtube.com/embed/${val}`;
+      } catch (e) {}
+      return 'https://www.youtube.com/embed/jfKfPfyJRdk';
     }
 
-    function applyPresetBg(type, url) {
-      setBgTypeUI(type);
-      document.getElementById('set-bg-url').value = url;
-      state.bgType = type;
-      state.bgUrl = url;
-      renderBackground();
+    function renderYoutube() {
+      const iframe = document.getElementById('youtube-iframe');
+      const embed = parseYoutubeEmbed(state.youtubeUrl);
+      if (iframe.src !== embed) iframe.src = embed;
+    }
+
+    function handleQuickYoutubeSwitch(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-yt-input');
+      const val = input.value.trim();
+      if (!val) return;
+      state.youtubeUrl = val;
       saveState();
-      showToast(type === 'video' ? 'Preset video diterapkan' : 'Preset foto diterapkan');
+      renderYoutube();
+      input.value = '';
+      showToast('Video YouTube diperbarui');
     }
 
-    function handleBgFileUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const isVideo = file.type.startsWith('video/');
-      const statusEl = document.getElementById('bg-file-status');
-      setBgTypeUI(isVideo ? 'video' : 'image');
-
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-        currentObjectUrl = null;
-      }
-
-      if (file.size <= 3 * 1024 * 1024) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          document.getElementById('set-bg-url').value = reader.result;
-          state.bgType = pendingBgType;
-          state.bgUrl = reader.result;
-          renderBackground();
-          const saved = saveState();
-          statusEl.textContent = saved ? `Tersimpan: ${file.name}` : `Aktif sesi ini: ${file.name}`;
-        };
-        reader.readAsDataURL(file);
-      } else {
-        currentObjectUrl = URL.createObjectURL(file);
-        document.getElementById('set-bg-url').value = '';
-        state.bgType = pendingBgType;
-        state.bgUrl = currentObjectUrl;
-        renderBackground();
-        statusEl.textContent = `File besar diputar sesi ini: ${file.name}`;
-        showToast('File besar diterapkan untuk sesi ini.');
-      }
-    }
-
-    /* Live Clock & Indonesian Date (Asia/Jakarta) */
+    /* Clock & Weather (ONLY auto-refreshing features) */
     function updateClock() {
       const now = new Date();
-      const tz = 'Asia/Jakarta';
-      document.getElementById('live-date').textContent = new Intl.DateTimeFormat('id-ID', {
-        timeZone: tz,
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      }).format(now);
-
-      document.getElementById('live-clock').textContent = new Intl.DateTimeFormat('en-GB', {
-        timeZone: tz,
+      const timeStr = now.toLocaleTimeString('id-ID', {
+        timeZone: 'Asia/Jakarta',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: false
-      }).format(now);
+      }).replace(/\./g, ':');
+      const dateStr = now.toLocaleDateString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('live-clock').textContent = timeStr;
+      document.getElementById('live-date').textContent = dateStr;
     }
 
-    /* Weather via Open-Meteo (No IP lookup, No GPS prompt) */
-    async function fetchWeather(manual = false) {
-      const tempEl = document.getElementById('weather-temp');
-      const humEl = document.getElementById('weather-humidity');
-      const locEl = document.getElementById('weather-location');
-      const icon = document.getElementById('refresh-weather-icon');
-
-      const lat = Number(state.weather.lat) || -6.2088;
-      const lon = Number(state.weather.lon) || 106.8456;
-      locEl.textContent = state.weather.city || 'Jakarta';
-      icon.classList.add('animate-spin');
-
+    async function fetchWeather() {
+      const icon = document.getElementById('weather-refresh-icon');
+      icon?.classList.add('animate-spin');
+      document.getElementById('weather-city').textContent = state.city || 'Jakarta';
       try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FJakarta`);
-        if (res.ok) {
-          const data = await res.json();
-          const cur = data.current;
-          if (cur) {
-            tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
-            humEl.textContent = `${Math.round(cur.relative_humidity_2m)}%`;
-          }
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(state.lat)}&longitude=${encodeURIComponent(state.lon)}&current=temperature_2m,relative_humidity_2m&timezone=Asia%2FJakarta`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data.current) {
+          document.getElementById('weather-temp').textContent = `${Math.round(data.current.temperature_2m)}°C`;
+          document.getElementById('weather-hum').textContent = `${Math.round(data.current.relative_humidity_2m)}%`;
         }
-        if (manual) showToast(`Cuaca ${locEl.textContent} diperbarui`);
-      } catch {
-        tempEl.textContent = '--°C';
-        humEl.textContent = '--%';
+      } catch (e) {
+        document.getElementById('weather-temp').textContent = '--°C';
+        document.getElementById('weather-hum').textContent = '--%';
       } finally {
-        icon.classList.remove('animate-spin');
+        icon?.classList.remove('animate-spin');
       }
     }
 
-    /* Render Greeting & YouTube */
-    function renderProfile() {
-      document.getElementById('greeting-name').textContent = state.name || 'Name';
-      const iframe = document.getElementById('youtube-iframe');
-      if (iframe && iframe.src !== state.youtubeUrl) {
-        iframe.src = state.youtubeUrl;
-      }
-    }
-
-    /* Render Quick Shortcuts */
+    /* Shortcuts */
     function renderShortcuts() {
-      const bar = document.getElementById('shortcuts-bar');
-      if (!bar) return;
-      const addBtn = `
-        <button onclick="openShortcutModal()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white hover:text-orange-200 text-lg font-light" title="Tambah shortcut">+</button>
-      `;
-      const pills = state.shortcuts.map(sc => `
-        <div class="group relative inline-flex items-center">
-          <a href="${escapeAttr(sc.url)}" target="_blank" rel="noopener noreferrer" class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white/95 hover:text-white pr-4">
-            ${escapeHtml(sc.name)}
-          </a>
-          <button onclick="deleteShortcut('${sc.id}')" class="opacity-0 group-hover:opacity-100 absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] leading-none flex items-center justify-center transition" title="Hapus">×</button>
+      const container = document.getElementById('shortcuts-bar');
+      const items = state.shortcuts.map(sc => `
+        <div class="group glass-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs">
+          <a href="${escapeHtml(sc.url)}" target="_blank" rel="noopener" class="text-white/90 hover:text-cyan-300 font-medium">${escapeHtml(sc.name)}</a>
+          <button onclick="deleteShortcut('${sc.id}')" class="opacity-0 group-hover:opacity-100 text-white/50 hover:text-red-300 text-[10px] transition" title="Hapus">✕</button>
         </div>
       `).join('');
-      bar.innerHTML = addBtn + pills;
+
+      const addBtn = `
+        <button onclick="openShortcutModal()" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-white hover:text-cyan-300 text-lg font-light" title="Tambah shortcut">+</button>
+      `;
+      container.innerHTML = items + addBtn;
+    }
+
+    function openShortcutModal() {
+      document.getElementById('sc-name').value = '';
+      document.getElementById('sc-url').value = '';
+      openModal('modal-shortcut');
+    }
+
+    function saveNewShortcut(e) {
+      e.preventDefault();
+      const name = document.getElementById('sc-name').value.trim();
+      const url = document.getElementById('sc-url').value.trim();
+      if (!name || !url) return;
+      state.shortcuts.push({ id: 'sc-' + Date.now(), name, url });
+      saveState();
+      renderShortcuts();
+      closeModal('modal-shortcut');
+      showToast('Shortcut ditambahkan');
     }
 
     function deleteShortcut(id) {
@@ -1149,28 +999,134 @@
       renderShortcuts();
     }
 
-    function switchView(view) {
-      const dash = document.getElementById('view-dashboard');
-      const tg = document.getElementById('view-telegram');
-      const navHome = document.getElementById('nav-home');
-      const navTg = document.getElementById('nav-telegram');
-
-      if (view === 'telegram') {
-        dash.classList.add('hidden');
-        tg.classList.remove('hidden');
-        navHome.classList.remove('active');
-        navTg.classList.add('active');
-        renderTelegramShortcuts();
-      } else {
-        tg.classList.add('hidden');
-        dash.classList.remove('hidden');
-        navTg.classList.remove('active');
-        navHome.classList.add('active');
-      }
+    /* Regional Links */
+    function renderRegionalLinks() {
+      ['reg1', 'reg2', 'reg3'].forEach(key => {
+        const links = state.regionalLinks[key] || {};
+        const el = document.getElementById(`${key}-links`);
+        el.innerHTML = `
+          <a href="${escapeHtml(links.sheets || '#')}" target="_blank" rel="noopener" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-emerald-300" title="Sheets">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M9 4v16M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+          </a>
+          <a href="${escapeHtml(links.drive || '#')}" target="_blank" rel="noopener" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-sky-300" title="Drive">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+          </a>
+          <a href="${escapeHtml(links.folder || '#')}" target="_blank" rel="noopener" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-amber-200" title="Folder">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+          </a>
+          <a href="${escapeHtml(links.ig || '#')}" target="_blank" rel="noopener" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-pink-300" title="Instagram">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        `;
+      });
     }
 
-    function changeCalendarMonth(delta) {
-      calViewDate.setMonth(calViewDate.getMonth() + delta);
+    function openRegionalLinksModal(key) {
+      const labelMap = { reg1: 'Regional 1', reg2: 'Regional 2', reg3: 'Regional 3' };
+      document.getElementById('modal-reg-title').textContent = `Tautan ${labelMap[key]}`;
+      document.getElementById('edit-reg-key').value = key;
+      const links = state.regionalLinks[key] || {};
+      document.getElementById('reg-link-sheets').value = links.sheets || '';
+      document.getElementById('reg-link-drive').value = links.drive || '';
+      document.getElementById('reg-link-folder').value = links.folder || '';
+      document.getElementById('reg-link-ig').value = links.ig || '';
+      openModal('modal-regional-links');
+    }
+
+    function saveRegionalLinks(e) {
+      e.preventDefault();
+      const key = document.getElementById('edit-reg-key').value;
+      state.regionalLinks[key] = {
+        sheets: document.getElementById('reg-link-sheets').value.trim(),
+        drive: document.getElementById('reg-link-drive').value.trim(),
+        folder: document.getElementById('reg-link-folder').value.trim(),
+        ig: document.getElementById('reg-link-ig').value.trim()
+      };
+      saveState();
+      renderRegionalLinks();
+      closeModal('modal-regional-links');
+      showToast('Tautan regional tersimpan');
+    }
+
+    /* Countdown Deadline Formatter */
+    function getDeadlineBadge(deadline, done) {
+      if (!deadline || done) return '';
+      const target = new Date(deadline).getTime();
+      if (isNaN(target)) return '';
+      const diffMs = target - Date.now();
+      const absMin = Math.floor(Math.abs(diffMs) / 60000);
+      const days = Math.floor(absMin / 1440);
+      const hours = Math.floor((absMin % 1440) / 60);
+      const mins = absMin % 60;
+
+      let text = '';
+      if (days > 0) text = `${days}h ${hours}j`;
+      else if (hours > 0) text = `${hours}j ${mins}m`;
+      else text = `${mins}m`;
+
+      if (diffMs < 0) {
+        return `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-red-500/30 text-red-200 border border-red-400/40 shrink-0">Terlewat ${text}</span>`;
+      }
+      if (diffMs < 3600000 * 3) {
+        return `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/30 text-amber-100 border border-amber-300/40 shrink-0">${text} lagi</span>`;
+      }
+      return `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-300/30 shrink-0">${text} lagi</span>`;
+    }
+
+    function renderTaskItem(task, showCategory = false) {
+      const meta = CATEGORY_META[task.category] || CATEGORY_META.today;
+      const countdown = getDeadlineBadge(task.deadline, task.done);
+      return `
+        <div class="group flex items-start gap-2.5 px-3 py-2 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 transition">
+          <input type="checkbox" class="task-check mt-0.5" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs leading-snug break-words ${task.done ? 'line-through text-white/45' : 'text-white/95'}">${escapeHtml(task.title)}</p>
+            ${(showCategory || countdown) ? `
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                ${showCategory ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.label}</span>` : ''}
+                ${countdown}
+              </div>
+            ` : ''}
+          </div>
+          <button onclick="deleteTask('${task.id}')" class="opacity-0 group-hover:opacity-100 text-white/45 hover:text-red-300 text-xs transition shrink-0" title="Hapus jadwal">✕</button>
+        </div>
+      `;
+    }
+
+    /* Full Inline Sync across All Schedule List, Schedule Today, Regional 1-3, and Calendar */
+    function renderTasks() {
+      const todayISO = getTodayISO();
+
+      // 1. All Schedule List (filtered)
+      const filtered = state.tasks.filter(t => currentFilter === 'all' || t.category === currentFilter);
+      const activeCount = state.tasks.filter(t => !t.done).length;
+      document.getElementById('total-tasks-badge').textContent = `${activeCount} aktif`;
+
+      const allEl = document.getElementById('all-tasks-list');
+      allEl.innerHTML = filtered.length
+        ? filtered.map(t => renderTaskItem(t, true)).join('')
+        : `<p class="text-xs text-white/50 text-center py-6">Belum ada jadwal di filter ini.</p>`;
+
+      // 2. Schedule Today (category === 'today' OR deadline date is today)
+      const todayTasks = state.tasks.filter(t =>
+        t.category === 'today' || (t.deadline && t.deadline.startsWith(todayISO))
+      );
+      document.getElementById('today-count-badge').textContent = `${todayTasks.filter(t => !t.done).length} tugas`;
+      const todayEl = document.getElementById('schedule-today-list');
+      todayEl.innerHTML = todayTasks.length
+        ? todayTasks.map(t => renderTaskItem(t, false)).join('')
+        : `<p class="text-xs text-white/50 py-4">Tidak ada jadwal hari ini.</p>`;
+
+      // 3. Regional 1, 2, 3
+      ['reg1', 'reg2', 'reg3'].forEach(regKey => {
+        const regTasks = state.tasks.filter(t => t.category === regKey);
+        const regEl = document.getElementById(`${regKey}-list`);
+        regEl.innerHTML = regTasks.length
+          ? regTasks.map(t => renderTaskItem(t, false)).join('')
+          : `<p class="text-xs text-white/45 py-3 text-center">Belum ada jadwal.</p>`;
+      });
+
+      // 4. Keep calendar dot markers in sync
       renderCalendar();
     }
 
@@ -1178,10 +1134,10 @@
       currentFilter = filter;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.filter === filter) {
-          btn.classList.add('active', 'bg-orange-500', 'text-white');
+          btn.classList.add('active', 'bg-cyan-400', 'text-slate-950', 'font-semibold');
           btn.classList.remove('glass-pill', 'text-white/85');
         } else {
-          btn.classList.remove('active', 'bg-orange-500', 'text-white');
+          btn.classList.remove('active', 'bg-cyan-400', 'text-slate-950', 'font-semibold');
           btn.classList.add('glass-pill', 'text-white/85');
         }
       });
@@ -1190,29 +1146,30 @@
 
     function handleQuickAddTask(e) {
       e.preventDefault();
-      const input = document.getElementById('quick-task-input');
+      const titleInput = document.getElementById('quick-task-title');
+      const catInput = document.getElementById('quick-task-cat');
       const deadlineInput = document.getElementById('quick-task-deadline');
-      const catSelect = document.getElementById('quick-task-category');
-      const text = input.value.trim();
-      if (!text) return;
+      const title = titleInput.value.trim();
+      if (!title) return;
+
       state.tasks.unshift({
-        id: 't' + Date.now(),
-        text,
-        category: catSelect.value || 'today',
+        id: 't-' + Date.now(),
+        title,
+        category: catInput.value,
         deadline: deadlineInput.value || '',
         done: false
       });
-      input.value = '';
+
+      titleInput.value = '';
       deadlineInput.value = '';
       saveState();
       renderTasks();
-      showToast('Jadwal ditambahkan');
+      showToast('Jadwal ditambahkan & disinkronkan');
     }
 
     function toggleTask(id) {
       const task = state.tasks.find(t => t.id === id);
-      if (!task) return;
-      task.done = !task.done;
+      if (task) task.done = !task.done;
       saveState();
       renderTasks();
     }
@@ -1223,372 +1180,139 @@
       renderTasks();
     }
 
-    /* Render Regional App Links (Separate per Regional) */
-    function renderRegionalIcons() {
-      ['reg1', 'reg2', 'reg3'].forEach(regKey => {
-        const links = state.regionalLinksByRegion[regKey] || DEFAULT_STATE.regionalLinksByRegion[regKey];
-        document.getElementById(`links-${regKey}`).innerHTML = `
-          <a href="${escapeAttr(links.sheets)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Google Sheets (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>
-          </a>
-          <a href="${escapeAttr(links.drive)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Google Drive (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h8l5 9-4 7H7L3 13 8 4z"/><path d="M8 4l5 9-6 7M21 13H9"/></svg>
-          </a>
-          <a href="${escapeAttr(links.folder)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Folder (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
-          </a>
-          <a href="${escapeAttr(links.ig)}" target="_blank" rel="noopener noreferrer" class="glass-icon-btn h-10 rounded-xl flex items-center justify-center" title="Instagram (${regKey.toUpperCase()})">
-            <svg class="w-5 h-5 text-pink-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
-          </a>
-        `;
-      });
-    }
-
-    function openRegionalLinksModal(regKey) {
-      const links = state.regionalLinksByRegion[regKey];
-      document.getElementById('modal-reg-title').textContent = `Kelola Tautan ${regKey.toUpperCase()}`;
-      document.getElementById('edit-reg-key').value = regKey;
-      document.getElementById('edit-reg-sheets').value = links.sheets || '';
-      document.getElementById('edit-reg-drive').value = links.drive || '';
-      document.getElementById('edit-reg-folder').value = links.folder || '';
-      document.getElementById('edit-reg-ig').value = links.ig || '';
-      openModal('modal-regional-links');
-    }
-
-    /* Format Deadline & Countdown Badge */
-    function formatDeadlineBadge(deadline, done) {
-      if (!deadline) return '';
-      const d = new Date(deadline);
-      if (isNaN(d.getTime())) return '';
-      const diffMs = d - new Date();
-      const absMs = Math.abs(diffMs);
-      const totalMinutes = Math.floor(absMs / (1000 * 60));
-      const days = Math.floor(totalMinutes / (60 * 24));
-      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-      const minutes = totalMinutes % 60;
-
-      let countdownText = '';
-      if (days > 0) countdownText = `${days}h ${hours}j`;
-      else if (hours > 0) countdownText = `${hours}j ${minutes}m`;
-      else countdownText = `${minutes}m`;
-
-      const formatted = new Intl.DateTimeFormat('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        hour: '2-digit',
-        minute: '2-digit'
-      }).format(d);
-
-      let colorClass = 'bg-white/15 text-white/85';
-      let statusLabel = `${countdownText} lagi`;
-      if (done) {
-        statusLabel = 'Selesai';
-      } else if (diffMs < 0) {
-        colorClass = 'bg-red-500/45 text-red-100 border border-red-400/50';
-        statusLabel = `Terlewat ${countdownText}`;
-      } else if (diffMs <= 24 * 60 * 60 * 1000) {
-        colorClass = 'bg-amber-500/45 text-amber-100 border border-amber-300/50';
-      }
-
-      return `<span class="text-[9px] font-medium px-1.5 py-0.5 rounded-full whitespace-nowrap ${colorClass}" title="Deadline: ${formatted}">⏳ ${statusLabel}</span>`;
-    }
-
-    function taskItemHtml(task, showBadge = false) {
-      const meta = CATEGORY_META[task.category] || CATEGORY_META.today;
-      const deadlineHtml = formatDeadlineBadge(task.deadline, task.done);
-      return `
-        <div class="group glass-pill rounded-2xl px-3 py-1.5 flex items-center justify-between gap-2">
-          <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
-            <input type="checkbox" class="task-check mt-0.5" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" />
-            <div class="flex flex-col min-w-0 gap-1">
-              <span class="text-xs leading-snug break-words ${task.done ? 'line-through text-white/50' : 'text-white'}">${escapeHtml(task.text)}</span>
-              ${(deadlineHtml || showBadge) ? `<div class="flex flex-wrap items-center gap-1">${deadlineHtml}${showBadge ? `<span class="text-[9px] font-medium px-1.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.label}</span>` : ''}</div>` : ''}
-            </div>
-          </label>
-          <div class="flex items-center gap-1 shrink-0">
-            <button onclick="deleteTask('${task.id}')" class="opacity-0 group-hover:opacity-100 w-5 h-5 rounded-full hover:bg-red-500/40 text-white/70 hover:text-red-100 flex items-center justify-center text-xs transition shrink-0" title="Hapus">×</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderTasks() {
-      const todayStr = getTodayDateString();
-
-      // Schedule Today: automatically includes tasks categorized as 'today' OR whose deadline date matches today (Asia/Jakarta)
-      const todayList = state.tasks.filter(t => {
-        if (t.deadline && t.deadline.slice(0, 10) === todayStr) return true;
-        return t.category === 'today';
-      });
-      document.getElementById('schedule-today-list').innerHTML = todayList.length
-        ? todayList.map(t => taskItemHtml(t, t.category !== 'today')).join('')
-        : `<p class="text-[11px] text-white/50 italic py-2 px-1">Belum ada jadwal hari ini.</p>`;
-
-      const regGroups = {
-        reg1: 'schedule-reg1-list',
-        reg2: 'schedule-reg2-list',
-        reg3: 'schedule-reg3-list'
-      };
-      Object.entries(regGroups).forEach(([cat, elId]) => {
-        const list = state.tasks.filter(t => t.category === cat);
-        document.getElementById(elId).innerHTML = list.length
-          ? list.map(t => taskItemHtml(t, false)).join('')
-          : `<p class="text-[11px] text-white/50 italic py-2 px-1">Belum ada jadwal.</p>`;
-      });
-
-      const filtered = currentFilter === 'all' ? state.tasks : state.tasks.filter(t => t.category === currentFilter);
-      document.getElementById('total-tasks-badge').textContent = state.tasks.filter(t => !t.done).length + ' aktif';
-      document.getElementById('all-schedule-list').innerHTML = filtered.length
-        ? filtered.map(t => taskItemHtml(t, true)).join('')
-        : `<p class="text-xs text-white/50 italic py-4 text-center">Tidak ada jadwal di kategori ini.</p>`;
-
-      // Keep Calendar dot markers strictly in sync on every task change
+    /* Built-in Calendar with Cyan Dot Markers */
+    function changeCalendarMonth(delta) {
+      calDate = new Date(calDate.getFullYear(), calDate.getMonth() + delta, 1);
       renderCalendar();
     }
-    /* Interactive Calendar with Inline Task Dot Markers */
+
     function renderCalendar() {
-      const year = calViewDate.getFullYear();
-      const month = calViewDate.getMonth();
-      const today = new Date();
-      const monthName = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(calViewDate);
-      document.getElementById('calendar-month-year').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+      const year = calDate.getFullYear();
+      const month = calDate.getMonth();
+      const monthName = calDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      document.getElementById('calendar-month-year').textContent = monthName;
 
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayISO = getTodayISO();
 
-      const markedDays = new Set();
-      state.tasks.forEach(t => {
-        if (!t.deadline) return;
-        const dStr = t.deadline.slice(0, 10);
-        const [y, m, d] = dStr.split('-').map(Number);
-        if (y === year && m === month + 1) markedDays.add(d);
-      });
+      const markedDates = new Set(
+        state.tasks
+          .filter(t => !t.done && t.deadline)
+          .map(t => t.deadline.slice(0, 10))
+      );
 
       let html = '';
-      for (let i = 0; i < firstDay; i++) html += `<span class="h-7"></span>`;
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-7"></div>`;
+      }
       for (let d = 1; d <= daysInMonth; d++) {
-        const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
-        const hasTask = markedDays.has(d);
         const isoDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        html += `<button onclick="openAddTaskModal('today', '${isoDate}')" class="relative h-7 w-7 mx-auto rounded-lg flex items-center justify-center text-[11px] font-medium transition ${isToday ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white font-bold shadow-[0_0_12px_rgba(249,115,22,0.7)]' : 'text-white/90 hover:bg-white/20 hover:text-white'}" title="${hasTask ? 'Ada jadwal pada tanggal ini — klik untuk tambah' : 'Klik untuk tambah jadwal'}">${d}${hasTask ? `<span class="absolute bottom-0.5 w-1 h-1 rounded-full ${isToday ? 'bg-white' : 'bg-orange-300'}"></span>` : ''}</button>`;
+        const isToday = isoDate === todayISO;
+        const hasTask = markedDates.has(isoDate);
+        html += `<div class="relative h-7 w-7 mx-auto rounded-lg flex items-center justify-center text-[11px] font-medium transition ${isToday ? 'bg-gradient-to-br from-cyan-400 to-sky-500 text-slate-950 font-bold shadow-[0_0_14px_rgba(0,229,255,0.75)]' : 'text-white/90 hover:bg-white/15'}" title="${hasTask ? 'Ada jadwal pada tanggal ini' : isoDate}">${d}${hasTask ? `<span class="absolute bottom-0.5 w-1 h-1 rounded-full ${isToday ? 'bg-slate-950' : 'bg-cyan-300'}"></span>` : ''}</div>`;
       }
       document.getElementById('calendar-grid').innerHTML = html;
     }
 
-    /* Telegram Hub Logic (Pure Client-Side Links) */
-    function openTelegramPopup(url) {
-      window.open(url, 'TelegramWeb', 'width=960,height=720,resizable=yes,scrollbars=yes');
-    }
-
-    function renderTelegramShortcuts() {
-      const list = state.telegramShortcuts || [];
-      const container = document.getElementById('tg-shortcuts-grid');
-      container.innerHTML = list.length
-        ? list.map(sc => `
-            <div class="glass-pill rounded-2xl p-4 flex flex-col justify-between gap-3">
-              <div class="flex items-start justify-between gap-2">
-                <a href="${escapeAttr(sc.url)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white hover:text-sky-200 truncate">${escapeHtml(sc.name)} ↗</a>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="openTelegramShortcutModal('${sc.id}')" class="w-6 h-6 rounded-lg hover:bg-white/20 text-white/75 hover:text-white text-[11px]" title="Edit">✎</button>
-                  <button onclick="deleteTelegramShortcut('${sc.id}')" class="w-6 h-6 rounded-lg hover:bg-red-500/40 text-white/75 hover:text-red-100 text-xs" title="Hapus">×</button>
-                </div>
-              </div>
-              <span class="text-[11px] text-white/60 truncate">${escapeHtml(sc.url)}</span>
-            </div>
-          `).join('')
-        : `<p class="text-xs text-white/55 italic col-span-2 py-6 text-center">Belum ada pintasan grup/channel Telegram.</p>`;
-    }
-
-    function openTelegramShortcutModal(editId = '') {
-      const titleEl = document.getElementById('modal-tg-title');
-      const idInput = document.getElementById('tg-edit-id');
-      const nameInput = document.getElementById('tg-sc-name');
-      const urlInput = document.getElementById('tg-sc-url');
-      if (editId) {
-        const sc = state.telegramShortcuts.find(s => s.id === editId);
-        if (!sc) return;
-        titleEl.textContent = 'Edit Pintasan Telegram';
-        idInput.value = sc.id;
-        nameInput.value = sc.name;
-        urlInput.value = sc.url;
-      } else {
-        titleEl.textContent = 'Tambah Pintasan Telegram';
-        idInput.value = '';
-        nameInput.value = '';
-        urlInput.value = '';
-      }
-      openModal('modal-tg-shortcut');
-    }
-
-    function saveTelegramShortcut(e) {
-      e.preventDefault();
-      const editId = document.getElementById('tg-edit-id').value;
-      const name = document.getElementById('tg-sc-name').value.trim();
-      const url = document.getElementById('tg-sc-url').value.trim();
-      if (!name || !url) return;
-      if (editId) {
-        const sc = state.telegramShortcuts.find(s => s.id === editId);
-        if (sc) { sc.name = name; sc.url = url; }
-      } else {
-        state.telegramShortcuts.push({ id: 'tg' + Date.now(), name, url });
-      }
-      saveState();
-      renderTelegramShortcuts();
-      closeModal('modal-tg-shortcut');
-      showToast('Pintasan Telegram disimpan');
-    }
-
-    function deleteTelegramShortcut(id) {
-      state.telegramShortcuts = state.telegramShortcuts.filter(s => s.id !== id);
-      saveState();
-      renderTelegramShortcuts();
-    }
-
-    /* Modals */
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function openShortcutModal() {
-      document.getElementById('shortcut-name-input').value = '';
-      document.getElementById('shortcut-url-input').value = '';
-      openModal('modal-shortcut');
-    }
-    function saveNewShortcut(e) {
-      e.preventDefault();
-      const name = document.getElementById('shortcut-name-input').value.trim();
-      const url = document.getElementById('shortcut-url-input').value.trim();
-      if (!name || !url) return;
-      state.shortcuts.push({ id: 's' + Date.now(), name, url });
-      saveState();
-      renderShortcuts();
-      closeModal('modal-shortcut');
-      showToast('Shortcut ditambahkan');
-    }
-
-    function openAddTaskModal(category = 'today', isoDate = '') {
-      const titleInput = document.getElementById('modal-task-title');
-      const deadlineInput = document.getElementById('modal-task-deadline');
-      document.getElementById('modal-task-category').value = category;
-      titleInput.value = '';
-      if (isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
-        deadlineInput.value = `${isoDate}T09:00`;
-      } else if (category === 'today') {
-        deadlineInput.value = `${getTodayDateString()}T09:00`;
-      } else {
-        deadlineInput.value = '';
-      }
-      openModal('modal-task');
-      setTimeout(() => titleInput.focus(), 50);
-    }
-    function saveModalTask(e) {
-      e.preventDefault();
-      const text = document.getElementById('modal-task-title').value.trim();
-      const deadline = document.getElementById('modal-task-deadline').value || '';
-      const category = document.getElementById('modal-task-category').value;
-      if (!text) return;
-      state.tasks.unshift({ id: 't' + Date.now(), text, category, deadline, done: false });
-      saveState();
-      renderTasks();
-      closeModal('modal-task');
-      showToast('Jadwal disimpan');
-    }
-
-    function openSettingsModal(focusSection = '') {
-      document.getElementById('set-name').value = state.name || '';
-      document.getElementById('set-weather-city').value = state.weather.city || 'Jakarta';
-      document.getElementById('set-weather-lat').value = state.weather.lat ?? -6.2088;
-      document.getElementById('set-weather-lon').value = state.weather.lon ?? 106.8456;
-      setBgTypeUI(state.bgType || 'image');
-      document.getElementById('set-bg-url').value = state.bgUrl?.startsWith('blob:') ? '' : (state.bgUrl || '');
-      document.getElementById('set-glass-blur').value = state.glassBlur ?? 24;
-      document.getElementById('label-blur-val').textContent = `${state.glassBlur ?? 24}px`;
-      document.getElementById('set-bg-overlay').value = state.bgOverlay ?? 38;
-      document.getElementById('label-overlay-val').textContent = `${state.bgOverlay ?? 38}%`;
+    /* Settings Modal */
+    function openSettingsModal(focusSection) {
+      document.getElementById('set-name').value = state.name || 'Name';
+      document.getElementById('set-city').value = state.city || 'Jakarta';
+      document.getElementById('set-lat').value = state.lat;
+      document.getElementById('set-lon').value = state.lon;
+      document.getElementById('set-bg-url').value = state.bgUrl || '';
+      document.getElementById('set-glass-blur').value = state.glassBlur;
+      document.getElementById('label-blur-val').textContent = `${state.glassBlur}px`;
+      document.getElementById('set-bg-overlay').value = state.bgOverlay;
+      document.getElementById('label-overlay-val').textContent = `${state.bgOverlay}%`;
       document.getElementById('set-youtube').value = state.youtubeUrl || '';
+      setBgTypeUI(state.bgType || 'image');
       openModal('modal-settings');
 
       if (focusSection) {
-        setTimeout(() => {
-          const target = document.getElementById(`section-${focusSection}`);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 80);
+        const el = document.getElementById(`section-${focusSection}`);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
       }
     }
 
     function saveSettings(e) {
       e.preventDefault();
       state.name = document.getElementById('set-name').value.trim() || 'Name';
-      state.weather = {
-        city: document.getElementById('set-weather-city').value.trim() || 'Jakarta',
-        lat: Number(document.getElementById('set-weather-lat').value) || -6.2088,
-        lon: Number(document.getElementById('set-weather-lon').value) || 106.8456
-      };
-      state.glassBlur = Number(document.getElementById('set-glass-blur').value);
-      state.bgOverlay = Number(document.getElementById('set-bg-overlay').value);
-      const urlVal = document.getElementById('set-bg-url').value.trim();
-      if (urlVal) {
-        state.bgType = pendingBgType;
-        state.bgUrl = urlVal;
-      }
-      state.youtubeUrl = toYoutubeEmbedUrl(document.getElementById('set-youtube').value);
+      state.city = document.getElementById('set-city').value.trim() || 'Jakarta';
+      state.lat = parseFloat(document.getElementById('set-lat').value) || -6.2088;
+      state.lon = parseFloat(document.getElementById('set-lon').value) || 106.8456;
+      state.bgType = tempBgType;
+      state.bgUrl = document.getElementById('set-bg-url').value.trim() || DEFAULT_STATE.bgUrl;
+      state.glassBlur = parseInt(document.getElementById('set-glass-blur').value, 10) || 24;
+      state.bgOverlay = parseInt(document.getElementById('set-bg-overlay').value, 10) || 38;
+      state.youtubeUrl = document.getElementById('set-youtube').value.trim() || DEFAULT_STATE.youtubeUrl;
 
-      renderBackground();
-      renderProfile();
-      fetchWeather(false);
       saveState();
+      renderAll();
+      fetchWeather();
       closeModal('modal-settings');
       showToast('Pengaturan berhasil disimpan');
     }
 
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'spatial-dashboard-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON diunduh');
+    }
+
+    function importData(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+          saveState();
+          renderAll();
+          fetchWeather();
+          closeModal('modal-settings');
+          showToast('Data berhasil diimpor');
+        } catch (err) {
+          showToast('File JSON tidak valid');
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function resetDashboardData() {
-      localStorage.removeItem(STORAGE_KEY);
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
       renderAll();
-      fetchWeather(false);
+      fetchWeather();
       closeModal('modal-settings');
       showToast('Dashboard dikembalikan ke default');
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-    function escapeAttr(str) {
-      return escapeHtml(str);
-    }
-
     function renderAll() {
-      renderBackground();
-      renderProfile();
+      document.getElementById('greeting-name').textContent = state.name || 'Name';
+      applyBackground();
       renderShortcuts();
-      renderRegionalIcons();
+      renderRegionalLinks();
       renderTasks();
-      renderTelegramShortcuts();
+      renderYoutube();
     }
 
-    // Initialize
-    updateClock();
-    setInterval(updateClock, 1000);
-    renderAll();
-    fetchWeather(false);
-    setInterval(() => fetchWeather(false), 10 * 60 * 1000);
+    /* Initialize Dashboard */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      updateClock();
+      fetchWeather();
 
-    // Close modals on backdrop click
-    ['modal-shortcut', 'modal-task', 'modal-settings', 'modal-regional-links', 'modal-tg-shortcut'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('click', (e) => { if (e.target === el) closeModal(id); });
+      // ONLY clock and weather refresh automatically
+      setInterval(updateClock, 1000);
+      setInterval(fetchWeather, 10 * 60 * 1000);
     });
   </script>
 </body>
